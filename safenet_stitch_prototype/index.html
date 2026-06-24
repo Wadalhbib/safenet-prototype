@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeNet - Appendix A Interactive Prototype Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        safenet: {
+                            navy: '#1B3A6B',     /* Master Brand color */
+                            accent: '#2563EB',   /* Action Accent color */
+                            red: '#DC2626',      /* High Risk color */
+                            amber: '#F59E0B',    /* Caution color */
+                            green: '#16A34A',    /* Safe color */
+                            darkBg: '#0f172a',
+                            darkCard: '#1e293b'
+                        }
+                    },
+                    borderRadius: {
+                        'safenet': '12px'        /* 12px rounded corners */
+                    }
+                }
+            },
+            plugins: [
+                function({ addVariant }) {
+                    addVariant('desktop-mode', '.desktop-mode &');
+                }
+            ]
+        }
+    </script>
+    <!-- Google Fonts & Material Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px; /* Minimum 16sp/px body text */
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 99px;
+        }
+        .iphone-frame {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+        /* Active radar pulse animation */
+        @keyframes pulse-radar {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .radar-circle {
+            animation: pulse-radar 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        .touch-target {
+            min-height: 48px; /* Touch target accessibility padding */
+            min-width: 48px;
+        }
+        /* Custom CSS to inject the SafeNet Brand Style Guidelines */
+        .safenet-card {
+            border-radius: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark .safenet-card {
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .safenet-btn-primary {
+            background-color: #2563EB;
+            color: white;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        .safenet-btn-primary:hover {
+            opacity: 0.95;
+            transform: scale(0.98);
+        }
+        .safenet-btn-secondary {
+            border: 2px solid #2563EB;
+            color: #2563EB;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        .safenet-btn-secondary:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+            transform: scale(0.98);
+        }
+
+        /* Desktop View mode layouts override */
+        .desktop-mode {
+            flex-direction: row !important;
+        }
+        .desktop-mode .screen {
+            position: relative !important;
+            display: flex !important;
+            flex-direction: row !important;
+            width: 100% !important;
+            height: 100% !important;
+            transform: none !important;
+            inset: 0 !important;
+        }
+        .desktop-mode .screen.hidden {
+            display: none !important;
+        }
+        .desktop-mode .order-last {
+            order: -1 !important; /* Move nav placeholder to first (left side) */
+        }
+        .desktop-mode .order-first {
+            order: 1 !important; /* Move content container to second (right side) */
+        }
+        .desktop-mode nav {
+            flex-direction: column !important;
+            width: 200px !important;
+            height: 100% !important;
+            border-right: 1px solid rgba(226, 232, 240, 0.8) !important;
+            border-top: none !important;
+            justify-content: flex-start !important;
+            padding-top: 1.5rem !important;
+            gap: 0.5rem !important;
+            flex-shrink: 0 !important;
+            background-color: #ffffff !important;
+            border-radius: 0 !important;
+        }
+        .dark .desktop-mode nav {
+            background-color: #0f172a !important;
+            border-right: 1px solid rgba(51, 65, 85, 0.5) !important;
+        }
+        .desktop-mode nav button {
+            width: 100% !important;
+            flex-direction: row !important;
+            justify-content: flex-start !important;
+            padding: 0.75rem 1.25rem !important;
+            gap: 0.75rem !important;
+            border-radius: 0 !important;
+            border-left: 3px solid transparent !important;
+        }
+        .desktop-mode nav button.text-safenet-accent {
+            border-left-color: #2563EB !important;
+            background-color: rgba(37, 99, 235, 0.05) !important;
+        }
+        .desktop-mode nav button span.mt-0.5 {
+            margin-top: 0 !important;
+        }
+        .desktop-mode .desktop-split {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 1.5rem !important;
+        }
+        .desktop-mode .desktop-sidebar-layout {
+            display: grid !important;
+            grid-template-columns: 240px 1fr !important;
+            gap: 1.5rem !important;
+            align-items: start !important;
+        }
+        .desktop-mode .desktop-cols-3 {
+            display: grid !important;
+            grid-template-columns: 1.2fr 1fr !important;
+            gap: 1.5rem !important;
+        }
+        .desktop-mode .desktop-hide {
+            display: none !important;
+        }
+
+        /* Widescreen Desktop simulated mode custom layouts override */
+        .desktop-mode .desktop-mode\:flex {
+            display: flex !important;
+        }
+        .desktop-mode .desktop-mode\:flex-col {
+            flex-direction: column !important;
+        }
+        .desktop-mode .desktop-mode\:w-full {
+            width: 100% !important;
+        }
+        .desktop-mode .desktop-mode\:overflow-x-visible {
+            overflow-x: visible !important;
+        }
+        .desktop-mode .desktop-mode\:order-first {
+            order: -1 !important;
+        }
+        .desktop-mode .desktop-mode\:order-last {
+            order: 9999 !important;
+        }
+
+        /* Enforce single column centered layouts for splash and login screens on desktop */
+        .desktop-mode #screen-login,
+        .desktop-mode #screen-splash {
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            padding: 2rem !important;
+            overflow-y: auto !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-safenet-darkBg text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+    
+    <!-- Top Header Bar -->
+    <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md px-6 flex justify-between items-center z-40 sticky top-0">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-safenet-navy flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                <span class="material-symbols-outlined text-[20px] font-fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold text-safenet-navy dark:text-white leading-none">SafeNet</h1>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold tracking-wider uppercase">Interactive Dual-View Prototype</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Back to Hub shortcut -->
+            <a href="../index.html" class="px-3.5 py-1.5 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span> Return to Hub
+            </a>
+            <!-- Theme Toggle -->
+            <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span id="themeIcon" class="material-symbols-outlined text-[20px]">light_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- Left Sidebar: AI Prompts Reference Checklist -->
+        <aside class="w-full lg:w-96 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 flex flex-col flex-shrink-0 z-30 max-h-[250px] lg:max-h-none overflow-y-auto">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 sticky top-0 z-10">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-safenet-navy dark:text-slate-300 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">rule</span> Appendix A Prompt Spec
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-1">Select a prompt to view specifications and trigger screen states in either Mobile or Website view.</p>
+            </div>
+            
+            <div class="p-4 space-y-2" id="prompt-checklist">
+                <!-- Prompt items generated dynamically by JS -->
+            </div>
+        </aside>
+
+        <!-- Central Workspace containing the Simulator -->
+        <main class="flex-1 bg-slate-200/50 dark:bg-slate-900/20 flex flex-col justify-center items-center p-4 lg:p-8 gap-6 overflow-y-auto min-h-[780px]">
+            
+            <!-- View Toggle Panel -->
+            <div class="flex bg-slate-200/80 dark:bg-slate-800/80 p-1.5 rounded-xl border border-slate-300 dark:border-slate-700/80 z-20">
+                <button id="toggle-mobile" onclick="setDeviceView('mobile')" class="px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-safenet-accent dark:text-white shadow-sm flex items-center gap-1.5 transition-all">
+                    <span class="material-symbols-outlined text-[16px]">smartphone</span> Mobile Simulator
+                </button>
+                <button id="toggle-desktop" onclick="setDeviceView('desktop')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 transition-all">
+                    <span class="material-symbols-outlined text-[16px]">desktop_windows</span> Website View
+                </button>
+            </div>
+
+            <!-- Phone / Web Frame Container -->
+            <div class="iphone-frame w-[375px] h-[780px] bg-slate-950 rounded-[48px] border-[12px] border-slate-900 dark:border-slate-800 relative overflow-hidden flex flex-col flex-shrink-0 shadow-2xl transition-all duration-300">
+                
+                <!-- Dynamic Island (Hidden in Desktop Mode) -->
+                <div id="dynamic-island" class="absolute top-0 inset-x-0 h-7 flex justify-center z-50 pointer-events-none">
+                    <div class="w-24 h-5 bg-slate-950 rounded-b-xl flex items-center justify-center">
+                        <div class="w-12 h-2.5 bg-neutral-900 rounded-full flex items-center justify-end px-1.5">
+                            <div class="w-1 h-1 rounded-full bg-blue-900/60 mr-0.5"></div>
+                            <div class="w-0.5 h-0.5 rounded-full bg-neutral-800"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulator StatusBar (Hidden in Desktop Mode) -->
+                <div class="h-8 bg-white dark:bg-slate-900 flex justify-between items-end px-6 pb-1 text-[11px] font-semibold select-none z-40 relative transition-colors" id="sim-status-bar">
+                    <span id="simTime">09:41</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[13px]">signal_cellular_4_bar</span>
+                        <span class="material-symbols-outlined text-[13px]">wifi</span>
+                        <span class="material-symbols-outlined text-[13px] rotate-90">battery_full</span>
+                    </div>
+                </div>
+
+                <!-- Phone Application Main Viewport -->
+                <div class="flex-1 bg-white dark:bg-slate-900 relative flex flex-col text-slate-800 dark:text-slate-100 overflow-hidden" id="app-viewport">
+                    
+                    <!-- SCREEN 1: SPLASH SCREEN (Unified for both) -->
+                    <div id="screen-splash" class="screen absolute inset-0 bg-safenet-navy flex flex-col justify-between p-6 z-30 transition-all duration-300 transform translate-x-0">
+                        <div class="absolute top-[-10%] left-[-10%] w-[120%] h-[300px] bg-blue-500/10 rounded-b-full blur-3xl"></div>
+                        
+                        <!-- Center Logo and Tagline -->
+                        <div class="flex-grow flex flex-col items-center justify-center z-10 text-center gap-6">
+                            <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center shadow-2xl relative">
+                                <span class="material-symbols-outlined text-[54px] text-white font-fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-safenet-accent flex items-center justify-center border border-safenet-navy">
+                                    <span class="material-symbols-outlined text-[12px] text-white font-fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h2 class="text-3xl font-extrabold text-white tracking-tight uppercase">SafeNet</h2>
+                                <p class="text-sm text-blue-200 mt-2 font-medium tracking-wide uppercase">Verify before you trust</p>
+                            </div>
+                        </div>
+
+                        <!-- Onboarding CTA Buttons -->
+                        <div class="space-y-4 z-10 w-full max-w-sm mx-auto">
+                            <button onclick="navigate('login')" class="w-full h-12 bg-safenet-accent text-white font-bold text-base rounded-xl shadow-lg shadow-blue-500/20 flex items-center justify-center touch-target">
+                                Login
+                            </button>
+                            <button onclick="loginAsGuest()" class="w-full h-12 border-2 border-white/30 text-white font-semibold text-base rounded-xl hover:bg-white/5 flex items-center justify-center touch-target">
+                                Continue as Guest
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- SCREEN 2: LOGIN SCREEN -->
+                    <div id="screen-login" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col justify-center items-center p-4 z-20 transition-all duration-300 transform translate-x-full hidden">
+                        <!-- Login Card Container -->
+                        <div class="w-full max-w-[440px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[28px] p-6 lg:p-8 shadow-xl flex flex-col gap-5 relative z-10">
+                            <!-- Header Section -->
+                            <div class="flex flex-col items-center text-center gap-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-10 h-10 rounded-xl bg-safenet-navy text-white flex items-center justify-center shadow-md">
+                                        <span class="material-symbols-outlined text-[22px] font-fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+                                    </div>
+                                    <span class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">SafeNet</span>
+                                </div>
+                                <h1 class="text-2xl font-bold text-slate-900 dark:text-white mt-3 leading-tight">
+                                    Protect Your<br/>Digital Life
+                                </h1>
+                                <p class="text-xs text-slate-500 mt-1 max-w-[280px]">
+                                    Sign in to access your secure dashboard and monitor your privacy.
+                                </p>
+                            </div>
+
+                            <!-- Social sign ins -->
+                            <div class="flex flex-col gap-2">
+                                <button onclick="socialLogin('Google')" class="w-full h-11 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-200 active:scale-[0.98] touch-target">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                                    Continue with Google
+                                </button>
+                                <button onclick="socialLogin('Apple')" class="w-full h-11 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-200 active:scale-[0.98] touch-target">
+                                    <svg class="w-4 h-4 fill-current text-slate-800 dark:text-white" viewBox="0 0 24 24"><path d="M16.365 7.182c.983-1.196 1.645-2.865 1.465-4.526-1.424.06-3.15.961-4.168 2.146-.897.986-1.688 2.686-1.472 4.316 1.594.12 3.191-.741 4.175-1.936zM17.493 8.354c-2.222-.116-4.088 1.258-5.187 1.258-1.077 0-2.646-1.22-4.475-1.187-2.368.03-4.545 1.378-5.761 3.489-2.455 4.254-.627 10.551 1.77 14.025 1.168 1.696 2.551 3.593 4.417 3.529 1.794-.061 2.47-.132 4.582-.132 2.112 0 2.723.116 4.606.132 1.916.03 3.111-1.666 4.263-3.35 1.332-1.95 1.88-3.834 1.905-3.931-.044-.016-3.69-1.417-3.722-5.696-.032-3.585 2.92-5.302 3.055-5.385-1.664-2.434-4.242-2.753-5.453-2.753z"/></svg>
+                                    Continue with Apple
+                                </button>
+                            </div>
+
+                            <!-- Divider -->
+                            <div class="flex items-center my-1.5">
+                                <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                                <span class="px-3 text-[10px] text-slate-400 uppercase tracking-widest font-bold">or</span>
+                                <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                            </div>
+
+                            <!-- Input form fields -->
+                            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-500 ml-0.5" for="login-email">Email Address</label>
+                                    <div class="relative">
+                                        <span class="material-symbols-outlined absolute left-3.5 top-3.5 text-[16px] text-slate-400">mail</span>
+                                        <input type="email" id="login-email" required placeholder="name@example.com" class="w-full h-11 pl-10 pr-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-850 rounded-xl focus:border-safenet-accent focus:ring-1 focus:ring-safenet-accent outline-none text-xs text-slate-800 dark:text-white placeholder-slate-400 transition-colors">
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-500 ml-0.5" for="login-password">Password</label>
+                                    <div class="relative">
+                                        <span class="material-symbols-outlined absolute left-3.5 top-3.5 text-[16px] text-slate-400">lock</span>
+                                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full h-11 pl-10 pr-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-850 rounded-xl focus:border-safenet-accent focus:ring-1 focus:ring-safenet-accent outline-none text-xs text-slate-800 dark:text-white placeholder-slate-400 transition-colors">
+                                        <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 touch-target">
+                                            <span class="material-symbols-outlined text-[16px]">visibility_off</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-center text-[10px] mt-1 px-0.5">
+                                    <label class="flex items-center gap-1.5 text-slate-500 cursor-pointer">
+                                        <input type="checkbox" class="w-3.5 h-3.5 rounded border-slate-300 text-safenet-accent focus:ring-safenet-accent dark:bg-slate-800">
+                                        Remember me
+                                    </label>
+                                    <a href="#" class="text-safenet-accent font-semibold hover:underline">Forgot Password?</a>
+                                </div>
+
+                                <button type="submit" id="loginBtn" class="w-full h-11 bg-safenet-navy text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 mt-4 hover:opacity-95 transition-all touch-target">
+                                    Sign In
+                                </button>
+                            </form>
+
+                            <!-- Bottom Links / alternative options -->
+                            <div class="mt-2 flex flex-col items-center gap-3">
+                                <div class="text-xs text-slate-500">
+                                    Don't have an account? <a href="#" class="text-safenet-accent font-semibold hover:underline ml-1">Create an Account</a>
+                                </div>
+                                <div class="flex justify-between items-center w-full border-t border-slate-200 dark:border-slate-800 pt-3 text-[10px]">
+                                    <button type="button" onclick="navigate('splash')" class="text-slate-400 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[12px]">arrow_back</span> Back
+                                    </button>
+                                    <button type="button" onclick="loginAsGuest()" class="text-safenet-accent font-bold">
+                                        Continue as Guest
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SCREEN 3: DASHBOARD / HOME -->
+                    <div id="screen-dashboard" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar / bottombar wrapper -->
+                        <div id="nav-shell-placeholder" class="order-last"></div>
+
+                        <!-- Dashboard content -->
+                        <div class="flex-1 flex flex-col overflow-hidden order-first">
+                            <!-- Dashboard Header Banner -->
+                            <div class="bg-safenet-navy text-white px-5 pt-7 pb-6 rounded-b-[24px] relative overflow-hidden flex-shrink-0 shadow-lg">
+                                <div class="absolute inset-0 bg-blue-500/10 blur-xl pointer-events-none"></div>
+                                
+                                <div class="flex justify-between items-start z-10 relative">
+                                    <div>
+                                        <span class="text-xs text-blue-200 uppercase tracking-widest">Dashboard</span>
+                                        <h3 class="text-xl font-bold mt-0.5" id="dashboard-greeting">Hello, Guest</h3>
+                                    </div>
+                                    <div class="w-9 h-9 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white" id="user-avatar-badge">
+                                        <span class="material-symbols-outlined text-[20px]">person_outline</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Large Prominent Scam Checker Card (Mobile layout only - hidden on desktop) -->
+                                <div onclick="navigate('checker')" class="desktop-hide mt-5 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl shadow-xl flex items-center justify-between cursor-pointer active:scale-[0.98] transition-transform z-10 relative">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 bg-safenet-accent rounded-lg flex items-center justify-center text-white shadow-md">
+                                            <span class="material-symbols-outlined text-[24px] font-fill" style="font-variation-settings: 'FILL' 1;">policy</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-white leading-tight">Verify Message / URL</h4>
+                                            <p class="text-[11px] text-blue-200 mt-0.5">Paste links to analyze risk levels</p>
+                                        </div>
+                                    </div>
+                                    <span class="material-symbols-outlined text-white text-[20px]">chevron_right</span>
+                                </div>
+                            </div>
+
+                            <!-- Dashboard Main Content Viewport -->
+                            <div class="flex-1 overflow-y-auto px-5 py-5 space-y-5" id="dashboard-content-scroll">
+                                <div class="desktop-cols-3 space-y-5 lg:space-y-0">
+                                    
+                                    <!-- Left Section (Desktop Checker Card + Status Widget) -->
+                                    <div class="space-y-5">
+                                        <!-- Desktop Version of the Main Check card -->
+                                        <div onclick="navigate('checker')" class="hidden desktop-mode:flex bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm flex-col gap-4 cursor-pointer hover:border-safenet-accent transition-all">
+                                            <div class="flex justify-between items-center">
+                                                <div class="w-12 h-12 bg-safenet-accent rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                                                    <span class="material-symbols-outlined text-[28px] font-fill" style="font-variation-settings: 'FILL' 1;">policy</span>
+                                                </div>
+                                                <span class="px-2 py-0.5 bg-blue-100 dark:bg-blue-950/45 text-safenet-accent text-[9px] font-bold uppercase rounded">RECOMMENDED ACTION</span>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-base font-bold text-slate-800 dark:text-white">Verify Suspicious Message or URL</h4>
+                                                <p class="text-xs text-slate-500 mt-1">Our AI Security Engine cross-references messages and links in real-time against regional blacklists.</p>
+                                            </div>
+                                            <button class="h-10 bg-safenet-accent text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md">
+                                                Open Scan Console <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                            </button>
+                                        </div>
+
+                                        <!-- Reports Overview Summary widget -->
+                                        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                                            <div>
+                                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">My Reports Overview</h4>
+                                                <div class="flex items-center gap-4 mt-2">
+                                                    <div class="flex items-center gap-1.5">
+                                                        <span class="w-2.5 h-2.5 rounded-full bg-safenet-amber animate-pulse"></span>
+                                                        <span class="text-sm font-bold" id="dash-pending-count-w">2</span>
+                                                        <span class="text-xs text-slate-500">Pending</span>
+                                                    </div>
+                                                    <div class="flex items-center gap-1.5">
+                                                        <span class="w-2.5 h-2.5 rounded-full bg-safenet-green"></span>
+                                                        <span class="text-sm font-bold" id="dash-resolved-count-w">1</span>
+                                                        <span class="text-xs text-slate-500">Resolved</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <button onclick="navigate('profile')" class="text-safenet-accent text-xs font-bold uppercase flex items-center gap-0.5 hover:underline">
+                                                Track <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Section (Trending Regional Alerts list) -->
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center">
+                                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Trending Alerts Feed</h4>
+                                            <button onclick="navigate('alerts')" class="text-safenet-accent text-xs font-semibold">View All Feed</button>
+                                        </div>
+                                        
+                                        <!-- Dynamic flexible alerts row -->
+                                        <div class="flex desktop-mode:flex-col gap-4 overflow-x-auto desktop-mode:overflow-x-visible pb-2 scroll-smooth" id="dash-trending-alerts">
+                                            <!-- Alert 1 -->
+                                            <div onclick="navigate('alerts')" class="w-64 desktop-mode:w-full flex-shrink-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col gap-2.5 cursor-pointer hover:border-safenet-accent transition-all">
+                                                <div class="flex justify-between items-center">
+                                                    <span class="px-2 py-0.5 bg-red-100 dark:bg-red-950/45 text-safenet-red text-[9px] font-bold uppercase rounded-md">HIGH RISK</span>
+                                                    <span class="text-[9px] text-slate-400">2h ago</span>
+                                                </div>
+                                                <h5 class="text-xs font-bold text-slate-800 dark:text-slate-200 leading-snug">Fake Bank SMS Scam Circulating in KL</h5>
+                                                <p class="text-[10px] text-slate-500 line-clamp-1">Claims accounts are locked; asks for login details.</p>
+                                            </div>
+                                            <!-- Alert 2 -->
+                                            <div onclick="navigate('alerts')" class="w-64 desktop-mode:w-full flex-shrink-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col gap-2.5 cursor-pointer hover:border-safenet-accent transition-all">
+                                                <div class="flex justify-between items-center">
+                                                    <span class="px-2 py-0.5 bg-amber-100 dark:bg-amber-950/45 text-safenet-amber text-[9px] font-bold uppercase rounded-md">CAUTION</span>
+                                                    <span class="text-[9px] text-slate-400">5h ago</span>
+                                                </div>
+                                                <h5 class="text-xs font-bold text-slate-800 dark:text-slate-200 leading-snug">Delivery Failure Package Link Alert</h5>
+                                                <p class="text-[10px] text-slate-500 line-clamp-1">Asks for RM1.50 verification fee via dodgy link.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SCREEN 4: SCAM CHECKER -->
+                    <div id="screen-checker" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-checker" class="order-last"></div>
+
+                        <!-- Checker Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <button onclick="navigate('dashboard')" class="text-slate-500 flex items-center touch-target"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Verify Content</h3>
+                                <button onclick="pasteFromClipboard()" class="text-safenet-accent text-xs font-bold flex items-center gap-1 touch-target"><span class="material-symbols-outlined text-[16px]">content_paste</span> Paste</button>
+                            </div>
+
+                            <!-- Checker Input Body -->
+                            <div class="flex-grow p-5 flex flex-col gap-5 overflow-y-auto" id="checker-body">
+                                <div class="desktop-split space-y-5 lg:space-y-0">
+                                    
+                                    <!-- Left: Scanner Card -->
+                                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col gap-4">
+                                        <div class="flex justify-between items-center text-xs">
+                                            <span class="font-bold text-safenet-navy dark:text-blue-300 uppercase tracking-wider flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">psychiatry</span> AI Scan Engine</span>
+                                            <span class="text-[10px] font-semibold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">Secure SSL</span>
+                                        </div>
+
+                                        <div class="relative">
+                                            <textarea id="checker-input" rows="6" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-sm focus:border-safenet-accent focus:ring-1 focus:ring-safenet-accent outline-none text-slate-800 dark:text-white placeholder-slate-400 resize-none transition-colors" placeholder="Paste a message, link, or email here to run analysis..."></textarea>
+                                        </div>
+
+                                        <div class="flex gap-3">
+                                            <button onclick="triggerAnalysis()" id="analyseBtn" class="flex-grow h-12 bg-safenet-accent text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-md touch-target">
+                                                <span class="material-symbols-outlined font-fill" style="font-variation-settings: 'FILL' 1;">search_check</span> Analyse Now
+                                            </button>
+                                            <button onclick="mockUploadFile()" class="w-12 h-12 border-2 border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all touch-target" title="Upload Screenshot">
+                                                <span class="material-symbols-outlined">attach_file</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right: Guidelines info -->
+                                    <div class="flex flex-col gap-4">
+                                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl flex gap-3 flex-1 items-start">
+                                            <div class="w-10 h-10 bg-blue-50 dark:bg-slate-800 rounded-lg flex items-center justify-center text-safenet-accent flex-shrink-0">
+                                                <span class="material-symbols-outlined">policy</span>
+                                            </div>
+                                            <div>
+                                                <h5 class="text-xs font-bold text-slate-700 dark:text-slate-300">Global Threat Registries Check</h5>
+                                                <p class="text-[11px] text-slate-500 mt-1">We immediately query international databases of phishing URLs, blacklisted SMS sender identifiers, and verified tech support fraud campaigns.</p>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl flex gap-3 flex-1 items-start">
+                                            <div class="w-10 h-10 bg-blue-50 dark:bg-slate-800 rounded-lg flex items-center justify-center text-safenet-accent flex-shrink-0">
+                                                <span class="material-symbols-outlined">lock</span>
+                                            </div>
+                                            <div>
+                                                <h5 class="text-xs font-bold text-slate-700 dark:text-slate-300">Data Confidentiality Guarantee</h5>
+                                                <p class="text-[11px] text-slate-500 mt-1">SafeNet operates on memory-only analysis. Your scanned messages and URLs are never permanently stored, cataloged, or shared with third-party aggregators.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                            <!-- Active scanning loader (Simulates scan with pulsing radar) -->
+                            <div class="flex-grow flex flex-col justify-center items-center p-6 gap-6 hidden" id="checker-scanning">
+                                <div class="relative w-36 h-36 flex items-center justify-center">
+                                    <div class="absolute inset-0 rounded-full border border-safenet-accent bg-blue-500/5 radar-circle"></div>
+                                    <div class="absolute inset-4 rounded-full border border-safenet-accent bg-blue-500/5 radar-circle" style="animation-delay: 0.8s;"></div>
+                                    <div class="absolute inset-8 rounded-full border border-safenet-accent bg-blue-500/5 radar-circle" style="animation-delay: 1.6s;"></div>
+                                    
+                                    <div class="w-16 h-16 rounded-full bg-safenet-accent text-white flex items-center justify-center shadow-xl relative z-10">
+                                        <span class="material-symbols-outlined text-[32px] font-fill animate-pulse" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+                                    </div>
+                                </div>
+
+                                <div class="text-center space-y-1.5">
+                                    <h4 class="text-base font-bold text-slate-900 dark:text-white">AI Engine Scanner Active</h4>
+                                    <p class="text-xs text-slate-500">Heuristically verifying threat registries & SSL signatures...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SCREEN 5: ANALYSIS RESULT -->
+                    <div id="screen-result" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-result" class="order-last"></div>
+
+                        <!-- Result Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <button onclick="navigate('checker')" class="text-slate-500 flex items-center touch-target"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Security Report</h3>
+                                <div class="w-[48px]"></div> <!-- balance spacer -->
+                            </div>
+
+                            <!-- Result Body -->
+                            <div class="flex-grow overflow-y-auto pb-4">
+                                <!-- Red Banner at top -->
+                                <div class="bg-safenet-red text-white p-5 text-center flex flex-col items-center gap-3 relative shadow-md">
+                                    <div class="absolute inset-0 bg-black/10"></div>
+                                    <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-white border border-white/20 z-10">
+                                        <span class="material-symbols-outlined text-[32px] font-fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+                                    </div>
+                                    <div class="z-10">
+                                        <h4 class="text-xl font-bold uppercase tracking-wider">95% High Risk</h4>
+                                        <p class="text-xs text-red-100 mt-1">This message contains strong characteristics of phishing fraud.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Grid content for website / mobile layouts -->
+                                <div class="p-5">
+                                    <div class="desktop-split space-y-4 lg:space-y-0">
+                                        
+                                        <!-- Left Side: Scanned content & Technical Parameters details -->
+                                        <div class="space-y-4">
+                                            <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+                                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Analyzed Content</span>
+                                                <p class="text-xs text-slate-600 dark:text-slate-300 italic" id="result-scanned-content-web">"http://verify-bank-cimb-login.net/account/lock"</p>
+                                            </div>
+
+                                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                                <div class="p-4 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
+                                                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block">Technical Parameters Details</span>
+                                                </div>
+                                                <div class="p-4 bg-slate-50/50 dark:bg-slate-900/60 text-xs space-y-2.5 font-mono">
+                                                    <div class="flex justify-between"><span class="text-slate-400">Threat Database Match:</span> <span class="text-safenet-red font-bold">YES (Phish Registry)</span></div>
+                                                    <div class="flex justify-between"><span class="text-slate-400">Domain Age:</span> <span class="text-safenet-amber">2 Days Old</span></div>
+                                                    <div class="flex justify-between"><span class="text-slate-400">SSL Certificate:</span> <span class="text-safenet-red">Invalid Self-Signed</span></div>
+                                                    <div class="flex justify-between"><span class="text-slate-400">Linguistic Analysis:</span> <span class="text-safenet-red">High Urgency Trigger Words</span></div>
+                                                    <div class="flex justify-between"><span class="text-slate-400">Hosting IP:</span> <span class="text-slate-600 dark:text-slate-300">185.12.94.135</span></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Right Side: Recommended actions checklist -->
+                                        <div class="space-y-4">
+                                            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm space-y-3">
+                                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Recommended Safeguards</h4>
+                                                
+                                                <div class="space-y-2">
+                                                    <button onclick="triggerReportScamFromAnalysis()" class="w-full h-12 bg-safenet-accent text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 touch-target">
+                                                        <span class="material-symbols-outlined font-fill" style="font-variation-settings: 'FILL' 1;">gavel</span> Report This Scam
+                                                    </button>
+                                                    <button onclick="blockSender()" class="w-full h-12 border-2 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-semibold rounded-xl flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800 touch-target">
+                                                        <span class="material-symbols-outlined">block</span> Block Sender Address
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SCREEN 6: REPORT SCAM FORM (MULTI-STEP) -->
+                    <!-- Step 1: Category selection -->
+                    <div id="screen-report-1" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-report" class="order-last desktop-mode:order-first"></div>
+
+                        <!-- Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <button onclick="navigate('dashboard')" class="text-slate-500 flex items-center touch-target"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">File Report</h3>
+                                <span class="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">Step 1/4</span>
+                            </div>
+
+                            <!-- Report Step 1 Body -->
+                            <div class="flex-grow p-5 space-y-4 overflow-y-auto">
+                                <div class="desktop-sidebar-layout">
+                                    <!-- Left Checklist (Desktop Website Mode only) -->
+                                    <div class="hidden desktop-mode:flex flex-col gap-2.5 p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+                                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Steps Tracker</span>
+                                        <div class="flex items-center gap-2 text-safenet-accent text-xs font-bold"><span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900 text-safenet-accent flex items-center justify-center font-bold">1</span> Category Selection</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">2</span> Evidence Files</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">3</span> Incident Details</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">4</span> Review Summary</div>
+                                    </div>
+
+                                    <!-- Right Selection Grid -->
+                                    <div class="space-y-4">
+                                        <div class="space-y-1">
+                                            <h4 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><span class="material-symbols-outlined text-safenet-accent text-[20px]">category</span> Identify Threat Category</h4>
+                                            <p class="text-xs text-slate-500">Select the category that best matches the scam encounter.</p>
+                                        </div>
+
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div onclick="selectReportCategory('phishing', this)" class="category-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm text-center flex flex-col items-center gap-3 cursor-pointer transition-all hover:bg-slate-50 border-2">
+                                                <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-slate-800 text-safenet-accent flex items-center justify-center">
+                                                    <span class="material-symbols-outlined">mail</span>
+                                                </div>
+                                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Phishing Email/SMS</span>
+                                            </div>
+                                            <div onclick="selectReportCategory('fake_website', this)" class="category-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm text-center flex flex-col items-center gap-3 cursor-pointer transition-all hover:bg-slate-50 border-2">
+                                                <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-slate-800 text-safenet-accent flex items-center justify-center">
+                                                    <span class="material-symbols-outlined">language</span>
+                                                </div>
+                                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Fake Website</span>
+                                            </div>
+                                            <div onclick="selectReportCategory('investment', this)" class="category-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm text-center flex flex-col items-center gap-3 cursor-pointer transition-all hover:bg-slate-50 border-2">
+                                                <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-slate-800 text-safenet-accent flex items-center justify-center">
+                                                    <span class="material-symbols-outlined">currency_bitcoin</span>
+                                                </div>
+                                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Investment Scam</span>
+                                            </div>
+                                            <div onclick="selectReportCategory('impersonation', this)" class="category-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm text-center flex flex-col items-center gap-3 cursor-pointer transition-all hover:bg-slate-50 border-2">
+                                                <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-slate-800 text-safenet-accent flex items-center justify-center">
+                                                    <span class="material-symbols-outlined">face</span>
+                                                </div>
+                                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Impersonation</span>
+                                            </div>
+                                            <div onclick="selectReportCategory('other', this)" class="col-span-2 category-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm text-center flex flex-col items-center gap-3 cursor-pointer transition-all hover:bg-slate-50 border-2">
+                                                <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-slate-800 text-safenet-accent flex items-center justify-center">
+                                                    <span class="material-symbols-outlined">interests</span>
+                                                </div>
+                                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Other / Unknown</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Next/Back navigation -->
+                            <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-4 flex-shrink-0">
+                                <button onclick="navigate('dashboard')" class="flex-1 h-12 border border-slate-200 dark:border-slate-800 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-800 touch-target">Cancel</button>
+                                <button onclick="submitReportStep(1)" id="step1Next" class="flex-grow h-12 bg-safenet-accent text-white font-bold rounded-xl flex items-center justify-center gap-1 shadow-md opacity-50 cursor-not-allowed touch-target" disabled>
+                                    Continue <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Evidence Upload -->
+                    <div id="screen-report-2" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-report2" class="order-last desktop-mode:order-first"></div>
+
+                        <!-- Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <button onclick="navigate('report-1')" class="text-slate-500 flex items-center touch-target"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Upload Evidence</h3>
+                                <span class="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">Step 2/4</span>
+                            </div>
+
+                            <!-- Report Step 2 Body -->
+                            <div class="flex-grow p-5 space-y-4 overflow-y-auto">
+                                <div class="desktop-sidebar-layout">
+                                    <!-- Left Checklist -->
+                                    <div class="hidden desktop-mode:flex flex-col gap-2.5 p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+                                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Steps Tracker</span>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">1</span> Category Selection</div>
+                                        <div class="flex items-center gap-2 text-safenet-accent text-xs font-bold"><span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900 text-safenet-accent flex items-center justify-center font-bold">2</span> Evidence Files</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">3</span> Incident Details</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">4</span> Review Summary</div>
+                                    </div>
+
+                                    <!-- Right Upload Panel -->
+                                    <div class="space-y-4">
+                                        <div class="space-y-1">
+                                            <h4 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><span class="material-symbols-outlined text-safenet-accent text-[20px]">upload_file</span> Attach Screenshots or Files</h4>
+                                            <p class="text-xs text-slate-500">Provide file captures or attachments related to this threat.</p>
+                                        </div>
+
+                                        <div onclick="mockAttachEvidence()" class="w-full min-h-[140px] border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900/60 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-slate-50 transition-all">
+                                            <span class="material-symbols-outlined text-[36px] text-safenet-accent">cloud_upload</span>
+                                            <div class="text-center">
+                                                <span class="text-sm font-bold text-safenet-accent block">Browse files or drag here</span>
+                                                <span class="text-[10px] text-slate-400">JPG, PNG, PDF up to 5MB</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div id="evidence-attachments-list-web" class="space-y-2">
+                                            <!-- attachments will appear here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Navigation -->
+                            <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-4 flex-shrink-0">
+                                <button onclick="navigate('report-1')" class="w-12 h-12 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 touch-target"><span class="material-symbols-outlined">arrow_back</span></button>
+                                <button onclick="submitReportStep(2)" class="flex-grow h-12 bg-safenet-accent text-white font-bold rounded-xl flex items-center justify-center gap-1 shadow-md touch-target">
+                                    Continue <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Description -->
+                    <div id="screen-report-3" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-report3" class="order-last desktop-mode:order-first"></div>
+
+                        <!-- Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <button onclick="navigate('report-2')" class="text-slate-500 flex items-center touch-target"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Incident Details</h3>
+                                <span class="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">Step 3/4</span>
+                            </div>
+
+                            <!-- Report Step 3 Body -->
+                            <div class="flex-grow p-5 space-y-4 overflow-y-auto">
+                                <div class="desktop-sidebar-layout">
+                                    <!-- Left Checklist -->
+                                    <div class="hidden desktop-mode:flex flex-col gap-2.5 p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+                                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Steps Tracker</span>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">1</span> Category Selection</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">2</span> Evidence Files</div>
+                                        <div class="flex items-center gap-2 text-safenet-accent text-xs font-bold"><span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900 text-safenet-accent flex items-center justify-center font-bold">3</span> Incident Details</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">4</span> Review Summary</div>
+                                    </div>
+
+                                    <!-- Right Description form fields -->
+                                    <div class="space-y-4">
+                                        <div class="space-y-1">
+                                            <h4 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><span class="material-symbols-outlined text-safenet-accent text-[20px]">description</span> Event Details</h4>
+                                            <p class="text-xs text-slate-500">Specify details about the phishing message or scam sender.</p>
+                                        </div>
+
+                                        <div class="space-y-3">
+                                            <div class="space-y-1">
+                                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500" for="report-url-web">Scammer Link / Phone / Email</label>
+                                                <input type="text" id="report-url-web" oninput="syncInputValues('report-url-web', 'report-url')" placeholder="e.g. CIMB Link http://verify-..., Phone +60 12-..." class="w-full h-12 px-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:border-safenet-accent focus:ring-1 focus:ring-safenet-accent outline-none text-sm text-slate-900 dark:text-white">
+                                            </div>
+
+                                            <div class="space-y-1">
+                                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500" for="report-desc-web">Description Context</label>
+                                                <textarea id="report-desc-web" oninput="syncInputValues('report-desc-web', 'report-desc')" rows="5" placeholder="Mention dates, timeline, and actions required of you..." class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-sm focus:border-safenet-accent focus:ring-1 focus:ring-safenet-accent outline-none text-slate-800 dark:text-white placeholder-slate-400 resize-none transition-colors"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Navigation -->
+                            <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-4 flex-shrink-0">
+                                <button onclick="navigate('report-2')" class="w-12 h-12 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 touch-target"><span class="material-symbols-outlined">arrow_back</span></button>
+                                <button onclick="submitReportStep(3)" class="flex-grow h-12 bg-safenet-accent text-white font-bold rounded-xl flex items-center justify-center gap-1 shadow-md touch-target">
+                                    Continue <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Review and Submit -->
+                    <div id="screen-report-4" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-report4" class="order-last desktop-mode:order-first"></div>
+
+                        <!-- Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <button onclick="navigate('report-3')" class="text-slate-500 flex items-center touch-target"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Review Report</h3>
+                                <span class="text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">Step 4/4</span>
+                            </div>
+
+                            <!-- Report Step 4 Body -->
+                            <div class="flex-grow p-5 space-y-4 overflow-y-auto">
+                                <div class="desktop-sidebar-layout">
+                                    <!-- Left Checklist -->
+                                    <div class="hidden desktop-mode:flex flex-col gap-2.5 p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+                                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Steps Tracker</span>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">1</span> Category Selection</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">2</span> Evidence Files</div>
+                                        <div class="flex items-center gap-2 text-slate-400 text-xs"><span class="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">3</span> Incident Details</div>
+                                        <div class="flex items-center gap-2 text-safenet-accent text-xs font-bold"><span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900 text-safenet-accent flex items-center justify-center font-bold">4</span> Review Summary</div>
+                                    </div>
+
+                                    <!-- Right Review details panel -->
+                                    <div class="space-y-4">
+                                        <div class="space-y-1">
+                                            <h4 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><span class="material-symbols-outlined text-safenet-accent text-[20px]">fact_check</span> Confirm Details</h4>
+                                            <p class="text-xs text-slate-500">Verify your inputs before submitting to the SafeNet intelligence repository.</p>
+                                        </div>
+
+                                        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                                            <div>
+                                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">Scam Category</span>
+                                                <span class="text-xs font-bold text-slate-700 dark:text-slate-200" id="review-category-web">Phishing</span>
+                                            </div>
+                                            <div class="border-t border-slate-100 dark:border-slate-800 pt-2.5">
+                                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">Target/Sender Link</span>
+                                                <span class="text-xs text-slate-700 dark:text-slate-200 break-all" id="review-url-web">Not specified</span>
+                                            </div>
+                                            <div class="border-t border-slate-100 dark:border-slate-800 pt-2.5">
+                                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">Additional Description</span>
+                                                <p class="text-xs text-slate-600 dark:text-slate-300" id="review-desc-web">None provided</p>
+                                            </div>
+                                            <div class="border-t border-slate-100 dark:border-slate-800 pt-2.5">
+                                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">Evidence Screenshots</span>
+                                                <span class="text-xs text-slate-600 dark:text-slate-300" id="review-attachments-web">0 files attached</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Navigation buttons -->
+                            <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col gap-3 flex-shrink-0">
+                                <button onclick="handleFinalReportSubmit()" id="reportSubmitBtnWeb" class="w-full h-12 bg-safenet-accent text-white font-bold rounded-xl flex items-center justify-center gap-1 shadow-md shadow-blue-500/10 touch-target">
+                                    <span class="material-symbols-outlined font-fill" style="font-variation-settings: 'FILL' 1;">send</span> Submit Report
+                                </button>
+                                <button onclick="navigate('report-3')" class="w-full h-12 border border-slate-200 dark:border-slate-800 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-800 touch-target">Edit Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SCREEN 7: SCAM ALERTS FEED -->
+                    <div id="screen-alerts" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-alerts" class="order-last"></div>
+
+                        <!-- Alerts Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Regional Alerts</h3>
+                                <span class="text-[10px] font-bold text-white bg-safenet-red px-2.5 py-1 rounded-full uppercase">Live Feed</span>
+                            </div>
+
+                            <!-- Alerts feed body (Dual pane on desktop website view) -->
+                            <div class="flex-1 overflow-hidden p-4">
+                                <div class="desktop-split h-full gap-4">
+                                    
+                                    <!-- Left side: Scrollable list of alerts -->
+                                    <div class="h-full overflow-y-auto space-y-4 pr-1">
+                                        <!-- Alert Card 1 -->
+                                        <div onclick="showAlertDetailsDirect('KL Bank Alert', 'A widespread SMS phishing attack targeting local bank credentials. Scammers spoof headers to appear as official bank services.', 'HIGH')" class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 cursor-pointer hover:border-safenet-accent transition-all">
+                                            <div class="flex justify-between items-center">
+                                                <span class="px-2 py-0.5 bg-red-100 dark:bg-red-950/45 text-safenet-red text-[9px] font-bold uppercase rounded-md">HIGH RISK</span>
+                                                <span class="text-[10px] text-slate-400">2h ago</span>
+                                            </div>
+                                            <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 leading-snug">Fake Bank SMS Scam Circulating in KL</h4>
+                                            <p class="text-xs text-slate-500 line-clamp-2">Attempts to convince target that CIMB card is deactivated. Directs users to verify credentials on CIMB clone host.</p>
+                                        </div>
+
+                                        <!-- Alert Card 2 -->
+                                        <div onclick="showAlertDetailsDirect('Pos Parcel Alert', 'Impersonations of Pos Laju/DHL stating shipment is on hold due to missing house numbers or minimal import tax.', 'CAUTION')" class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 cursor-pointer hover:border-safenet-accent transition-all">
+                                            <div class="flex justify-between items-center">
+                                                <span class="px-2 py-0.5 bg-amber-100 dark:bg-amber-950/45 text-safenet-amber text-[9px] font-bold uppercase rounded-md">CAUTION</span>
+                                                <span class="text-[10px] text-slate-400">5h ago</span>
+                                            </div>
+                                            <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 leading-snug">Delivery Failure Package Link Alert</h4>
+                                            <p class="text-xs text-slate-500 line-clamp-2">SMS urges recipients to click link to update address parameters. Link leads to card details theft terminal.</p>
+                                        </div>
+
+                                        <!-- Alert Card 3 -->
+                                        <div onclick="showAlertDetailsDirect('LHDN Tax Rebate', 'Emails representing LHDN tax returns requiring check details uploads.', 'HIGH')" class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 cursor-pointer hover:border-safenet-accent transition-all">
+                                            <div class="flex justify-between items-center">
+                                                <span class="px-2 py-0.5 bg-red-100 dark:bg-red-950/45 text-safenet-red text-[9px] font-bold uppercase rounded-md">HIGH RISK</span>
+                                                <span class="text-[10px] text-slate-400">1 day ago</span>
+                                            </div>
+                                            <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 leading-snug">LHDN Mock Refund Notice Alert</h4>
+                                            <p class="text-xs text-slate-500 line-clamp-2">Tax payers receive emails indicating they are eligible for refunds. Clicking redirects to mock banking screens.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right side: Detail safety recommendations pane (Desktop website view only) -->
+                                    <div class="hidden desktop-mode:flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4" id="alerts-details-sidebar-web">
+                                        <div class="flex justify-between items-center">
+                                            <span class="px-2 py-0.5 text-[9px] font-bold uppercase rounded-md bg-red-100 text-safenet-red">HIGH RISK ALERT</span>
+                                            <span class="text-[10px] text-slate-400">Live Intel</span>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <h4 class="text-sm font-bold text-slate-800 dark:text-white" id="web-alert-title">Fake Bank SMS Scam Circulating in KL</h4>
+                                            <p class="text-xs text-slate-500 leading-relaxed" id="web-alert-body">A widespread SMS phishing attack targeting local bank credentials. Scammers spoof headers to appear as official bank services. Please verify bank domains manually.</p>
+                                        </div>
+                                        <div class="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-2.5">
+                                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">SafeNet Recommendations</span>
+                                            <div class="flex gap-2 text-xs items-start text-slate-600 dark:text-slate-400">
+                                                <span class="material-symbols-outlined text-[16px] text-safenet-green mt-0.5">check_circle</span>
+                                                <span>Never click CIMB links sent via raw SMS channels.</span>
+                                            </div>
+                                            <div class="flex gap-2 text-xs items-start text-slate-600 dark:text-slate-400">
+                                                <span class="material-symbols-outlined text-[16px] text-safenet-green mt-0.5">check_circle</span>
+                                                <span>Always verify account blockages directly inside CIMB Clicks apps.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SCREEN 8: PROFILE & REPORT TRACKING -->
+                    <div id="screen-profile" class="screen absolute inset-0 bg-slate-50 dark:bg-slate-950 flex flex-col z-10 transition-all duration-300 hidden">
+                        <!-- Navigation Sidebar -->
+                        <div id="nav-shell-placeholder-profile" class="order-last"></div>
+
+                        <!-- Profile Content wrapper -->
+                        <div class="flex-grow flex flex-col overflow-hidden order-first">
+                            <!-- Screen Header -->
+                            <div class="h-14 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 flex items-center justify-between flex-shrink-0">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Profile Tracker</h3>
+                                <button onclick="handleLogout()" class="text-safenet-red text-xs font-bold flex items-center gap-1 touch-target"><span class="material-symbols-outlined text-[16px]">logout</span> Out</button>
+                            </div>
+
+                            <!-- Profile Body layout -->
+                            <div class="flex-grow overflow-y-auto p-5">
+                                <div class="desktop-sidebar-layout">
+                                    
+                                    <!-- Left Column: User details card + settings switches -->
+                                    <div class="space-y-5">
+                                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col items-center text-center gap-2.5">
+                                            <div class="w-16 h-16 rounded-full bg-slate-200 border-2 border-white dark:border-slate-800 overflow-hidden relative shadow-sm">
+                                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoOMpFPPvEqTBVVG_HU05Qo052-Mt18SsBVd8U9FEtWFgN2q6LzzP6zIeB725ZyXPGIhlBFRdPRZLcDIVFBVZKBlhZrVd79rdSyMHWNa0JiPd36o0gI9ii_7XqBi9_OYcacenwqKb5QN9efQqQJwSj-soiGWq4kQPZDwsJg7K2InuPxLm7bTqW3crdLms9WRUVpI01yC9IZZxVtI4jfPeVNWzCIlOM_HHO8qIqZTnKs0qPk9M6HtZLqObzWr0wkikGpCKRfC3ZkJU" class="w-full h-full object-cover" alt="User Avatar">
+                                            </div>
+                                            <div>
+                                                <h4 class="text-base font-bold text-slate-900 dark:text-white" id="profile-name-web">Alexander Wright</h4>
+                                                <p class="text-xs text-slate-400" id="profile-email-web">alex.wright@enterprise.co</p>
+                                            </div>
+                                            <div class="bg-green-50 dark:bg-green-950/45 px-3 py-1 border border-safenet-green/20 rounded-full flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-safenet-green text-[14px] font-fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                                <span class="text-[9px] font-bold text-safenet-green uppercase tracking-wide">Identity Verified</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Settings Switches card -->
+                                        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-100 dark:divide-slate-800 shadow-sm">
+                                            <div class="p-3 flex justify-between items-center">
+                                                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Push Alerts</span>
+                                                <input type="checkbox" id="pushToggle-w" checked onchange="toggleSetting('push')" class="w-8 h-4.5 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none cursor-pointer checked:bg-safenet-accent transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:transition-all checked:after:translate-x-3.5">
+                                            </div>
+                                            <div class="p-3 flex justify-between items-center">
+                                                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Email Reports</span>
+                                                <input type="checkbox" id="emailToggle-w" checked onchange="toggleSetting('email')" class="w-8 h-4.5 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none cursor-pointer checked:bg-safenet-accent transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:transition-all checked:after:translate-x-3.5">
+                                            </div>
+                                            <div class="p-3 flex justify-between items-center">
+                                                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">SMS Warnings</span>
+                                                <input type="checkbox" id="smsToggle-w" checked onchange="toggleSetting('sms')" class="w-8 h-4.5 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none cursor-pointer checked:bg-safenet-accent transition-colors relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:transition-all checked:after:translate-x-3.5">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column: Stateful reports list tracker -->
+                                    <div class="space-y-3">
+                                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">My Submitted Incident Reports Log</h4>
+                                        <div id="reports-list-container-web" class="space-y-3">
+                                            <!-- Reports populated dynamically by JS -->
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Phone Bottom Navigation Bar Indicator Home bar (Hidden in Desktop Mode) -->
+                <div class="h-5 bg-white dark:bg-slate-900 flex justify-center items-center select-none z-40 relative transition-colors" id="sim-bottom-bar">
+                    <div class="w-28 h-1 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alert Modal Details Popup -->
+    <div id="details-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex justify-between items-start">
+                <span id="modal-badge" class="px-2 py-0.5 text-[9px] font-bold uppercase rounded-md bg-red-100 text-safenet-red">HIGH RISK</span>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><span class="material-symbols-outlined text-[20px]">close</span></button>
+            </div>
+            <div class="space-y-2">
+                <h4 id="modal-title" class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Alert Title</h4>
+                <p id="modal-body" class="text-xs text-slate-600 dark:text-slate-400">Alert body text explanation goes here.</p>
+            </div>
+            <button onclick="closeModal()" class="w-full h-11 bg-safenet-accent text-white font-bold rounded-xl text-xs flex items-center justify-center">Acknowledge Alert</button>
+        </div>
+    </div>
+
+    <!-- Application Script Logic -->
+    <script>
+        // State variables
+        const state = {
+            currentScreen: 'splash',
+            isLoggedIn: false,
+            soundEnabled: true,
+            isMobileView: true,
+            reports: [
+                { id: 'RPT-823-A', category: 'phishing', url: 'http://cimb-verification-login.net', desc: 'Received SMS requesting credentials update.', status: 'pending', date: 'Oct 24, 2023' },
+                { id: 'RPT-701-F', category: 'fake_website', url: 'http://poslaju-parcel-rm1.com', desc: 'Parcel payment scam links.', status: 'pending', date: 'Oct 21, 2023' },
+                { id: 'RPT-512-H', category: 'investment', url: 'Crypto Telegram Channel Invite', desc: 'Mock returns guaranteed investment.', status: 'resolved', date: 'Oct 15, 2023' }
+            ],
+            newReport: {
+                category: '',
+                evidence: [],
+                url: '',
+                desc: ''
+            },
+            lastScannedContent: '',
+            settings: {
+                push: true,
+                email: true,
+                sms: true
+            }
+        };
+
+        // Checklist prompts objects
+        const PROMPTS = [
+            { id: 'ds', name: 'Master Design System', desc: 'Navy background, rounded corners (12px), Traffic-light colors.' },
+            { id: 'p1', name: '1. Splash / Welcome Screen', desc: 'Verify before you trust tagline, Login & Guest CTAs.', screen: 'splash' },
+            { id: 'p2', name: '2. Login / Sign Up', desc: 'Form fields, Google/Apple social icons, Guest option.', screen: 'login' },
+            { id: 'p3', name: '3. Dashboard / Home', desc: 'Greeting header, prominent Check Now card, widgets.', screen: 'dashboard' },
+            { id: 'p4', name: '4. Scam Checker', desc: 'Textarea scanner input with paste-from-clipboard.', screen: 'checker' },
+            { id: 'p5', name: '5. Analysis Result', desc: '95% High Risk red banner, Report Scam & Block sender.', screen: 'result' },
+            { id: 'p6', name: '6. Report Form (Steps)', desc: 'Multi-step (1 to 4) progress reporting interface.', screen: 'report-1' },
+            { id: 'p7', name: '7. Scam Alerts Feed', desc: 'Scrollable regional list with severity badges.', screen: 'alerts' },
+            { id: 'p8', name: '8. Profile & Tracking', desc: 'Reports checklist history and settings checkboxes.', screen: 'profile' }
+        ];
+
+        // Synthesizer Audio Effects
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                const now = audioCtx.currentTime;
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(500, now);
+                    osc.frequency.exponentialRampToValueAtTime(100, now + 0.08);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'success') {
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'alert') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(300, now + 0.25);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'scan') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(250, now);
+                    osc.frequency.linearRampToValueAtTime(550, now + 0.4);
+                    gain.gain.setValueAtTime(0.02, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+            } catch (err) {
+                console.warn('Audio Context block:', err);
+            }
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulator Time Updater
+            setInterval(() => {
+                const now = new Date();
+                document.getElementById('simTime').innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+            }, 1000);
+
+            // Bind sound toggle
+            document.getElementById('soundToggle').addEventListener('change', (e) => {
+                state.soundEnabled = e.target.checked;
+            });
+
+            // Build prompts catalog
+            renderPromptsSidebar();
+            
+            // Build BottomNav bar
+            renderBottomNavigation();
+
+            // Load initial screens states
+            navigate('splash');
+        });
+
+        // Theme Toggle
+        function toggleDarkMode() {
+            playSound('click');
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.innerText = 'dark_mode';
+            } else {
+                html.classList.add('dark');
+                icon.innerText = 'light_mode';
+            }
+        }
+
+        // Device/Website View Toggle handler
+        function setDeviceView(view) {
+            playSound('click');
+            const frame = document.querySelector('.iphone-frame');
+            const statusBar = document.getElementById('sim-status-bar');
+            const bottomBar = document.getElementById('sim-bottom-bar');
+            const dynamicIsland = document.getElementById('dynamic-island');
+            const toggleMobile = document.getElementById('toggle-mobile');
+            const toggleDesktop = document.getElementById('toggle-desktop');
+            
+            if (view === 'mobile') {
+                state.isMobileView = true;
+                // Style buttons
+                toggleMobile.className = "px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-safenet-accent dark:text-white shadow-sm flex items-center gap-1.5 transition-all";
+                toggleDesktop.className = "px-4 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 transition-all";
+                
+                // Adjust frame to smartphone
+                frame.className = "iphone-frame w-[375px] h-[780px] bg-slate-950 rounded-[48px] border-[12px] border-slate-900 dark:border-slate-800 relative overflow-hidden flex flex-col flex-shrink-0 shadow-2xl transition-all duration-300";
+                
+                statusBar.classList.remove('hidden');
+                bottomBar.classList.remove('hidden');
+                dynamicIsland.classList.remove('hidden');
+                
+                document.getElementById('app-viewport').classList.remove('desktop-mode');
+            } else {
+                state.isMobileView = false;
+                // Style buttons
+                toggleDesktop.className = "px-4 py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-safenet-accent dark:text-white shadow-sm flex items-center gap-1.5 transition-all";
+                toggleMobile.className = "px-4 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 transition-all";
+                
+                // Adjust frame to widescreen browser
+                frame.className = "iphone-frame w-full max-w-5xl h-[650px] bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 relative overflow-hidden flex flex-col flex-shrink-0 shadow-2xl transition-all duration-300";
+                
+                statusBar.classList.add('hidden');
+                bottomBar.classList.add('hidden');
+                dynamicIsland.classList.add('hidden');
+                
+                document.getElementById('app-viewport').classList.add('desktop-mode');
+            }
+            
+            // Re-render components with adaptive layouts
+            renderBottomNavigation();
+            if (state.currentScreen === 'profile') {
+                renderProfileReports();
+            } else if (state.currentScreen === 'dashboard') {
+                syncDashboardState();
+            } else if (state.currentScreen.startsWith('report-')) {
+                // Ensure textareas are synced
+                syncStepsReviewUI();
+            }
+        }
+
+        // Sync inputs between dual viewports (Mobile vs Web textareas)
+        function syncInputValues(sourceId, targetId) {
+            const source = document.getElementById(sourceId);
+            const target = document.getElementById(targetId);
+            if (source && target) {
+                target.value = source.value;
+            }
+        }
+
+        // Left sidebar Prompts checklist renderer
+        function renderPromptsSidebar() {
+            const list = document.getElementById('prompt-checklist');
+            list.innerHTML = '';
+
+            PROMPTS.forEach(prompt => {
+                const item = document.createElement('div');
+                item.className = `p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-safenet-accent cursor-pointer transition-all flex flex-col gap-1.5 ${prompt.id === 'ds' ? 'border-l-4 border-l-safenet-navy' : ''}`;
+                
+                item.onclick = () => {
+                    if (prompt.screen) {
+                        navigate(prompt.screen);
+                    } else if (prompt.id === 'ds') {
+                        alert('Master Design System: Using Brand Navy #1B3A6B, Bright blue Accent #2563EB, risk red #DC2626, amber #F59E0B, green #16A34A. Rounded corners: 12px.');
+                    }
+                };
+
+                item.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-safenet-navy dark:text-blue-300">${prompt.name}</span>
+                        ${prompt.screen ? '<span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-[8px] font-extrabold uppercase rounded text-slate-400">Trigger</span>' : ''}
+                    </div>
+                    <p class="text-[11px] text-slate-500 line-clamp-2">${prompt.desc}</p>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Shared bottom nav-bar and left sidebar generator
+        function renderBottomNavigation() {
+            const tabs = [
+                { id: 'dashboard', label: 'Home', icon: 'home' },
+                { id: 'checker', label: 'Checker', icon: 'search_check' },
+                { id: 'alerts', label: 'Alerts', icon: 'notifications' },
+                { id: 'profile', label: 'Profile', icon: 'person' }
+            ];
+
+            const placeholders = [
+                'nav-shell-placeholder',
+                'nav-shell-placeholder-checker',
+                'nav-shell-placeholder-result',
+                'nav-shell-placeholder-alerts',
+                'nav-shell-placeholder-report',
+                'nav-shell-placeholder-report2',
+                'nav-shell-placeholder-report3',
+                'nav-shell-placeholder-report4',
+                'nav-shell-placeholder-profile'
+            ];
+
+            placeholders.forEach(placeholderId => {
+                const target = document.getElementById(placeholderId);
+                if (!target) return;
+
+                const nav = document.createElement('nav');
+                
+                // Adaptive class styles based on Mobile vs Desktop view
+                if (!state.isMobileView) {
+                    nav.className = "w-[200px] h-full border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-start py-5 gap-2 flex-shrink-0 z-30 relative transition-all order-last";
+                } else {
+                    nav.className = "h-14 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex justify-around items-center flex-shrink-0 z-30 relative transition-all order-last";
+                }
+                
+                tabs.forEach(tab => {
+                    const btn = document.createElement('button');
+                    
+                    const isTabActive = placeholderId.includes(tab.id) || 
+                                       (placeholderId === 'nav-shell-placeholder' && tab.id === 'dashboard') ||
+                                       (placeholderId.includes('report') && tab.id === 'dashboard'); // Link report step forms to dashboard tab highlight
+                    
+                    if (!state.isMobileView) {
+                        btn.className = `w-full px-5 py-3 flex items-center gap-3 font-bold text-xs border-l-4 transition-all hover:bg-slate-100 dark:hover:bg-slate-800 touch-target ${
+                            isTabActive 
+                                ? 'border-l-safenet-accent text-safenet-accent bg-blue-50/5 dark:bg-blue-900/5' 
+                                : 'border-l-transparent text-slate-400 hover:text-slate-600'
+                        }`;
+                    } else {
+                        btn.className = `flex-1 flex flex-col items-center justify-center transition-colors touch-target ${
+                            isTabActive ? 'text-safenet-accent' : 'text-slate-400 hover:text-slate-700'
+                        }`;
+                    }
+                    
+                    btn.onclick = () => navigate(tab.id);
+
+                    if (!state.isMobileView) {
+                        btn.innerHTML = `
+                            <span class="material-symbols-outlined text-[20px] ${isTabActive ? 'font-fill' : ''}" style="font-variation-settings: 'FILL' ${isTabActive ? 1 : 0};">${tab.icon}</span>
+                            <span>${tab.label}</span>
+                        `;
+                    } else {
+                        btn.innerHTML = `
+                            <span class="material-symbols-outlined text-[20px] ${isTabActive ? 'font-fill' : ''}" style="font-variation-settings: 'FILL' ${isTabActive ? 1 : 0};">${tab.icon}</span>
+                            <span class="text-[10px] font-bold mt-0.5">${tab.label}</span>
+                        `;
+                    }
+                    
+                    nav.appendChild(btn);
+                });
+
+                target.innerHTML = '';
+                target.appendChild(nav);
+            });
+        }
+
+        // Screen Navigation Router Engine
+        function navigate(screenId) {
+            playSound('click');
+            
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+                screen.classList.remove('translate-x-0');
+            });
+
+            // Show active screen
+            const active = document.getElementById(`screen-${screenId}`);
+            if (active) {
+                active.classList.remove('hidden');
+                setTimeout(() => active.classList.add('translate-x-0'), 50);
+            }
+
+            state.currentScreen = screenId;
+            
+            // Background specific header styles
+            const statusBar = document.getElementById('sim-status-bar');
+            const bottomBar = document.getElementById('sim-bottom-bar');
+            if (screenId === 'splash' && state.isMobileView) {
+                statusBar.className = "h-8 bg-safenet-navy flex justify-between items-end px-6 pb-1 text-[11px] font-semibold text-white select-none z-40 relative";
+                bottomBar.className = "h-5 bg-safenet-navy flex justify-center items-center select-none z-40 relative";
+            } else {
+                statusBar.className = "h-8 bg-white dark:bg-slate-900 flex justify-between items-end px-6 pb-1 text-[11px] font-semibold text-slate-800 dark:text-white select-none z-40 relative transition-colors";
+                bottomBar.className = "h-5 bg-white dark:bg-slate-900 flex justify-center items-center select-none z-40 relative transition-colors";
+            }
+
+            // Sync dynamic UI updates on load
+            if (screenId === 'dashboard') {
+                syncDashboardState();
+            } else if (screenId === 'profile') {
+                renderProfileReports();
+            } else if (screenId === 'result') {
+                document.getElementById('result-scanned-content-web').innerText = `"${state.lastScannedContent}"`;
+                document.getElementById('result-scanned-content').innerText = `"${state.lastScannedContent}"`;
+            }
+        }
+
+        // Sync state counts on home dashboard
+        function syncDashboardState() {
+            const pending = state.reports.filter(r => r.status === 'pending').length;
+            const resolved = state.reports.filter(r => r.status === 'resolved').length;
+            
+            document.getElementById('dash-pending-count').innerText = pending;
+            document.getElementById('dash-resolved-count').innerText = resolved;
+            document.getElementById('dash-pending-count-w').innerText = pending;
+            document.getElementById('dash-resolved-count-w').innerText = resolved;
+
+            const nameText = state.isLoggedIn ? "Alexander Wright" : "Guest Account";
+            document.getElementById('dashboard-greeting').innerText = `Hello, ${nameText}`;
+            
+            const avatar = document.getElementById('user-avatar-badge');
+            if (state.isLoggedIn) {
+                avatar.innerHTML = `<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoOMpFPPvEqTBVVG_HU05Qo052-Mt18SsBVd8U9FEtWFgN2q6LzzP6zIeB725ZyXPGIhlBFRdPRZLcDIVFBVZKBlhZrVd79rdSyMHWNa0JiPd36o0gI9ii_7XqBi9_OYcacenwqKb5QN9efQqQJwSj-soiGWq4kQPZDwsJg7K2InuPxLm7bTqW3crdLms9WRUVpI01yC9IZZxVtI4jfPeVNWzCIlOM_HHO8qIqZTnKs0qPk9M6HtZLqObzWr0wkikGpCKRfC3ZkJU" class="w-full h-full object-cover rounded-full">`;
+            } else {
+                avatar.innerHTML = `<span class="material-symbols-outlined text-[20px]">person_outline</span>`;
+            }
+        }
+
+        // Onboarding guest entry
+        function loginAsGuest() {
+            state.isLoggedIn = false;
+            navigate('dashboard');
+        }
+
+        // Login Submit Interception
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Logging In...
+            `;
+            btn.classList.add('opacity-80');
+
+            setTimeout(() => {
+                state.isLoggedIn = true;
+                btn.disabled = false;
+                btn.innerHTML = `Log In`;
+                btn.classList.remove('opacity-80');
+                
+                playSound('success');
+                navigate('dashboard');
+            }, 1200);
+        }
+
+        // Password visibility toggler
+        function togglePasswordVisibility(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerText = 'visibility';
+            } else {
+                input.type = 'password';
+                icon.innerText = 'visibility_off';
+            }
+        }
+
+        // Social login mockup trigger
+        function socialLogin(service) {
+            alert(`Simulated OAuth integration with ${service}.`);
+            state.isLoggedIn = true;
+            playSound('success');
+            navigate('dashboard');
+        }
+
+        // Paste clipboard simulator
+        function pasteFromClipboard() {
+            const mockLinks = [
+                'http://verify-bank-cimb-login.net/account/lock',
+                'PosLaju parcel on hold! Pay RM1.50 verification fee now at: https://parcel-tracking-check.asia',
+                'Congratulations! You won RM10,000 in Shopee cash prizes. Redeem now: http://shopee-lucky-claim.xyz'
+            ];
+            const randomPick = mockLinks[Math.floor(Math.random() * mockLinks.length)];
+            document.getElementById('checker-input').value = randomPick;
+            playSound('click');
+        }
+
+        // Mock upload file screenshot
+        function mockAttachEvidence() {
+            playSound('click');
+            const mockFiles = [
+                { name: 'Screenshot_Alert_1.png', size: '1.2 MB' },
+                { name: 'Phishing_SMS_Evidence.jpg', size: '840 KB' }
+            ];
+            
+            const randomFile = mockFiles[Math.floor(Math.random() * mockFiles.length)];
+            
+            // Check if already attached
+            if (state.newReport.evidence.find(f => f.name === randomFile.name)) {
+                return;
+            }
+            
+            state.newReport.evidence.push(randomFile);
+            renderEvidenceList();
+        }
+
+        // Render Evidence file attachments
+        function renderEvidenceList() {
+            const list = document.getElementById('evidence-attachments-list');
+            const listWeb = document.getElementById('evidence-attachments-list-web');
+            
+            const html = state.newReport.evidence.map((file, index) => `
+                <div class="flex justify-between items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 rounded-xl text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-safenet-accent text-[16px]">image</span>
+                        <span class="font-bold text-slate-700 dark:text-slate-300 truncate max-w-[150px]">${file.name}</span>
+                        <span class="text-[9px] text-slate-400">(${file.size})</span>
+                    </div>
+                    <button onclick="removeEvidence(${index})" class="text-slate-400 hover:text-safenet-red"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                </div>
+            `).join('');
+
+            if (list) list.innerHTML = html;
+            if (listWeb) listWeb.innerHTML = html;
+        }
+
+        function removeEvidence(index) {
+            playSound('click');
+            state.newReport.evidence.splice(index, 1);
+            renderEvidenceList();
+        }
+
+        // Mock upload file inside checker
+        function mockUploadFile() {
+            const value = 'screenshot_evidence_attachment.png';
+            document.getElementById('checker-input').value = `Uploaded File attachment: ${value} (Screenshot scanned for fraud traits).`;
+            playSound('click');
+        }
+
+        // Trigger AI analysis scan
+        function triggerAnalysis() {
+            const input = document.getElementById('checker-input').value.trim();
+            if (!input) {
+                alert('Please input a text or URL to scan.');
+                return;
+            }
+
+            playSound('click');
+            
+            // Show scanning layout
+            document.getElementById('checker-body').classList.add('hidden');
+            document.getElementById('checker-scanning').classList.remove('hidden');
+
+            // Play simulated continuous scanning trigger
+            const scanInterval = setInterval(() => playSound('scan'), 400);
+
+            setTimeout(() => {
+                clearInterval(scanInterval);
+                playSound('alert');
+                
+                // Save scan state
+                state.lastScannedContent = input;
+                document.getElementById('result-scanned-content').innerText = `"${input}"`;
+                document.getElementById('result-scanned-content-web').innerText = `"${input}"`;
+
+                // Hide scanning
+                document.getElementById('checker-body').classList.remove('hidden');
+                document.getElementById('checker-scanning').classList.add('hidden');
+
+                navigate('result');
+            }, 2000);
+        }
+
+        // Pre-populate report form from Analysis Results screen
+        function triggerReportScamFromAnalysis() {
+            // Prefill state
+            state.newReport.category = 'phishing';
+            state.newReport.url = state.lastScannedContent;
+            state.newReport.desc = 'Flagged 95% High Risk by SafeNet AI Scan Engine.';
+            
+            // Set up inputs in screen-report form
+            document.getElementById('report-url').value = state.newReport.url;
+            document.getElementById('report-url-web').value = state.newReport.url;
+            document.getElementById('report-desc').value = state.newReport.desc;
+            document.getElementById('report-desc-web').value = state.newReport.desc;
+            
+            // Mark category active
+            const card = document.querySelector(`.category-card[onclick*="phishing"]`);
+            if (card) {
+                selectReportCategory('phishing', card);
+            }
+
+            navigate('report-1');
+        }
+
+        // Dropdown/category selection step 1
+        function selectReportCategory(category, el) {
+            playSound('click');
+            state.newReport.category = category;
+            
+            // Highlight selected card
+            document.querySelectorAll('.category-card').forEach(c => {
+                c.classList.remove('border-safenet-accent', 'bg-blue-50/10');
+            });
+            
+            // Highlight both mobile/web copies
+            document.querySelectorAll(`.category-card[onclick*="${category}"]`).forEach(c => {
+                c.classList.add('border-safenet-accent', 'bg-blue-50/10');
+            });
+
+            // Enable next button
+            const nextBtn = document.getElementById('step1Next');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Block Sender mockup action
+        function blockSender() {
+            playSound('success');
+            alert('Sender blocked successfully! Details added to local network quarantine firewall.');
+            navigate('dashboard');
+        }
+
+        // Collapsible UI helper
+        function toggleCollapse(divId, iconId) {
+            playSound('click');
+            const div = document.getElementById(divId);
+            const icon = document.getElementById(iconId);
+            if (div.classList.contains('hidden')) {
+                div.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                div.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Multi step form navigation controller
+        function submitReportStep(step) {
+            playSound('click');
+            if (step === 1) {
+                navigate('report-2');
+            } else if (step === 2) {
+                // Populate description pre-filled fields if existing
+                document.getElementById('report-url-web').value = state.newReport.url;
+                document.getElementById('report-url').value = state.newReport.url;
+                document.getElementById('report-desc-web').value = state.newReport.desc;
+                document.getElementById('report-desc').value = state.newReport.desc;
+                navigate('report-3');
+            } else if (step === 3) {
+                // Save inputs
+                if (state.isMobileView) {
+                    state.newReport.url = document.getElementById('report-url').value;
+                    state.newReport.desc = document.getElementById('report-desc').value;
+                } else {
+                    state.newReport.url = document.getElementById('report-url-web').value;
+                    state.newReport.desc = document.getElementById('report-desc-web').value;
+                }
+                
+                syncStepsReviewUI();
+                navigate('report-4');
+            }
+        }
+
+        // Sync step 4 review parameters UI
+        function syncStepsReviewUI() {
+            const catText = state.newReport.category.toUpperCase().replace('_', ' ');
+            const urlText = state.newReport.url || 'Not specified';
+            const descText = state.newReport.desc || 'No description provided';
+            const filesCountText = `${state.newReport.evidence.length} file(s) attached`;
+
+            document.getElementById('review-category').innerText = catText;
+            document.getElementById('review-category-web').innerText = catText;
+            
+            document.getElementById('review-url').innerText = urlText;
+            document.getElementById('review-url-web').innerText = urlText;
+            
+            document.getElementById('review-desc').innerText = descText;
+            document.getElementById('review-desc-web').innerText = descText;
+            
+            document.getElementById('review-attachments').innerText = filesCountText;
+            document.getElementById('review-attachments-web').innerText = filesCountText;
+        }
+
+        // Submit form data stateful logic
+        function handleFinalReportSubmit() {
+            const btn = document.getElementById('reportSubmitBtn');
+            const btnWeb = document.getElementById('reportSubmitBtnWeb');
+            
+            const submitHtml = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Submitting Report...
+            `;
+            
+            btn.disabled = true;
+            btn.innerHTML = submitHtml;
+            btn.classList.add('opacity-80');
+            
+            btnWeb.disabled = true;
+            btnWeb.innerHTML = submitHtml;
+            btnWeb.classList.add('opacity-80');
+
+            setTimeout(() => {
+                const rptId = `RPT-${Math.floor(100 + Math.random() * 900)}-K`;
+                
+                // Add to reports array at index 0
+                state.reports.unshift({
+                    id: rptId,
+                    category: state.newReport.category,
+                    url: state.newReport.url || 'N/A',
+                    desc: state.newReport.desc || 'N/A',
+                    status: 'pending',
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                });
+
+                // Reset newReport state
+                state.newReport = { category: '', evidence: [], url: '', desc: '' };
+                document.getElementById('checker-input').value = '';
+                document.getElementById('report-url').value = '';
+                document.getElementById('report-url-web').value = '';
+                document.getElementById('report-desc').value = '';
+                document.getElementById('report-desc-web').value = '';
+                document.getElementById('evidence-attachments-list').innerHTML = '';
+                document.getElementById('evidence-attachments-list-web').innerHTML = '';
+                
+                // Reset step 1 categories UI
+                document.querySelectorAll('.category-card').forEach(c => c.classList.remove('border-safenet-accent', 'bg-blue-50/10'));
+                const step1Next = document.getElementById('step1Next');
+                step1Next.disabled = true;
+                step1Next.classList.add('opacity-50', 'cursor-not-allowed');
+
+                btn.disabled = false;
+                btn.innerHTML = `<span class="material-symbols-outlined font-fill" style="font-variation-settings: 'FILL' 1;">send</span> Submit Report`;
+                btn.classList.remove('opacity-80');
+                
+                btnWeb.disabled = false;
+                btnWeb.innerHTML = `<span class="material-symbols-outlined font-fill" style="font-variation-settings: 'FILL' 1;">send</span> Submit Report`;
+                btnWeb.classList.remove('opacity-80');
+                
+                playSound('success');
+                navigate('profile');
+            }, 1500);
+        }
+
+        // Render Tracking reports dynamically (Stateful updates)
+        function renderProfileReports() {
+            const container = document.getElementById('reports-list-container');
+            const containerWeb = document.getElementById('reports-list-container-web');
+            
+            const html = state.reports.map(rpt => {
+                let statusBg = "bg-blue-100 dark:bg-blue-950/45 text-safenet-accent";
+                if (rpt.status === 'pending') statusBg = "bg-amber-100 dark:bg-amber-950/45 text-safenet-amber";
+                if (rpt.status === 'resolved') statusBg = "bg-green-100 dark:bg-green-950/45 text-safenet-green";
+                
+                return `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 rounded-xl shadow-sm space-y-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">${rpt.id}</span>
+                                <h5 class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5 truncate max-w-[200px]">${rpt.url}</h5>
+                            </div>
+                            <span class="px-2 py-0.5 text-[8px] font-bold uppercase rounded ${statusBg}">${rpt.status}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-500 line-clamp-1">${rpt.desc}</p>
+                        <div class="border-t border-slate-100 dark:border-slate-800 pt-2 flex justify-between items-center text-[9px] text-slate-400">
+                            <span>Report Category: ${rpt.category.toUpperCase().replace('_', ' ')}</span>
+                            <span>Filed: ${rpt.date}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (container) container.innerHTML = html;
+            if (containerWeb) containerWeb.innerHTML = html;
+
+            // Set checkboxes correctly based on state
+            document.getElementById('pushToggle').checked = state.settings.push;
+            document.getElementById('emailToggle').checked = state.settings.email;
+            document.getElementById('smsToggle').checked = state.settings.sms;
+            
+            document.getElementById('pushToggle-w').checked = state.settings.push;
+            document.getElementById('emailToggle-w').checked = state.settings.email;
+            document.getElementById('smsToggle-w').checked = state.settings.sms;
+
+            const name = state.isLoggedIn ? "Alexander Wright" : "Guest Account";
+            const email = state.isLoggedIn ? "alex.wright@enterprise.co" : "guest@safenet.io";
+            
+            document.getElementById('profile-name').innerText = name;
+            document.getElementById('profile-name-web').innerText = name;
+            document.getElementById('profile-email').innerText = email;
+            document.getElementById('profile-email-web').innerText = email;
+        }
+
+        // Toggle profile settings switches
+        function toggleSetting(key) {
+            playSound('click');
+            state.settings[key] = !state.settings[key];
+            
+            // Sync checkboxes in both views
+            document.getElementById('pushToggle').checked = state.settings.push;
+            document.getElementById('pushToggle-w').checked = state.settings.push;
+            document.getElementById('emailToggle').checked = state.settings.email;
+            document.getElementById('emailToggle-w').checked = state.settings.email;
+            document.getElementById('smsToggle').checked = state.settings.sms;
+            document.getElementById('smsToggle-w').checked = state.settings.sms;
+        }
+
+        // Modal Alerts Details Popups (Mobile fallback)
+        function showAlertDetails(title, body, severity) {
+            playSound('click');
+            const modal = document.getElementById('details-modal');
+            const mTitle = document.getElementById('modal-title');
+            const mBody = document.getElementById('modal-body');
+            const mBadge = document.getElementById('modal-badge');
+
+            mTitle.innerText = title;
+            mBody.innerText = body;
+            
+            mBadge.innerText = `${severity} RISK`;
+            if (severity === 'HIGH') {
+                mBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded-md bg-red-100 text-safenet-red";
+            } else {
+                mBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded-md bg-amber-100 text-safenet-amber";
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        // Direct detail view handler (updates side detail panel on desktop, triggers modal on mobile)
+        function showAlertDetailsDirect(title, body, severity) {
+            if (state.isMobileView) {
+                showAlertDetails(title, body, severity);
+            } else {
+                playSound('click');
+                // Update website detail panel
+                document.getElementById('web-alert-title').innerText = title;
+                document.getElementById('web-alert-body').innerText = body;
+                
+                const badge = document.getElementById('alerts-details-sidebar-web').querySelector('span');
+                badge.innerText = `${severity} RISK ALERT`;
+                if (severity === 'HIGH') {
+                    badge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded-md bg-red-100 text-safenet-red";
+                } else {
+                    badge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded-md bg-amber-100 text-safenet-amber";
+                }
+            }
+        }
+
+        function closeModal() {
+            playSound('click');
+            document.getElementById('details-modal').classList.add('hidden');
+        }
+
+        // Logout action
+        function handleLogout() {
+            state.isLoggedIn = false;
+            navigate('splash');
+        }
+    </script>
+</body>
+</html>

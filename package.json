@@ -1,0 +1,12 @@
+{
+  "name": "stitch-safenet-mobile-ui-prototype-hub",
+  "version": "1.0.0",
+  "description": "Interactive Prototype Hub for SafeNet Mobile UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

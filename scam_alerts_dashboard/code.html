@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Alerts Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b1c5ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#93000b",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#a5bdff",
+                        "outline-variant": "#c3c6d5",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#2559bd",
+                        "background": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#737784",
+                        "tertiary": "#740007",
+                        "secondary-container": "#2170e4",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-variant": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#410002",
+                        "on-surface-variant": "#434653",
+                        "on-primary-fixed": "#001946",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#00419e",
+                        "primary-fixed": "#dae2ff",
+                        "primary-container": "#0047ab",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#00327d",
+                        "tertiary-container": "#9f000d",
+                        "on-surface": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#0058be",
+                        "inverse-primary": "#b1c5ff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-container": "#ffa79e",
+                        "on-background": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden">
+<!-- Left Sidebar (Desktop Navigation) -->
+<aside class="hidden md:flex flex-col w-64 bg-surface border-r border-surface-container-high h-full z-10 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
+<div class="p-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary font-headline-xl" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-headline-lg text-headline-lg text-primary">SafeNet</span>
+</div>
+<nav class="flex-1 px-md py-lg flex flex-col gap-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="search_check">search_check</span>
+<span class="font-label-md text-label-md">Checker</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-primary-container text-on-primary-container transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Mobile TopAppBar (Hidden on Desktop) -->
+<header class="md:hidden flex justify-between items-center px-margin-mobile h-14 w-full sticky top-0 bg-surface dark:bg-on-secondary-fixed z-50">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary font-headline-xl-mobile" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">SafeNet</h1>
+</div>
+<button class="p-xs rounded-full hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors active:scale-95 text-on-surface-variant dark:text-outline-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Dashboard Canvas -->
+<div class="flex-1 overflow-y-auto p-margin-mobile md:p-xl flex flex-col gap-lg pb-24 md:pb-xl">
+<!-- Header & Search -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+<div>
+<h2 class="font-headline-xl text-headline-xl md:font-headline-xl text-on-surface mb-base">Global Threats</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time analysis of active scam campaigns.</p>
+</div>
+<div class="w-full md:w-96 flex gap-sm relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary font-body-sm text-body-sm text-on-surface placeholder:text-outline transition-all h-12" placeholder="Search threats, IPs, or domains..." type="text"/>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-sm rounded-full border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                    Filter
+                </button>
+<button class="flex items-center gap-xs px-md py-sm rounded-full border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="sort">sort</span>
+                    Sort by: Severity
+                </button>
+<div class="h-6 w-px bg-outline-variant mx-xs hidden md:block"></div>
+<div class="flex gap-xs">
+<button class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-label-md text-label-md border border-transparent">Critical</button>
+<button class="px-sm py-xs rounded-full bg-surface text-on-surface-variant font-label-md text-label-md border border-outline-variant hover:bg-surface-container-low">Elevated</button>
+<button class="px-sm py-xs rounded-full bg-surface text-on-surface-variant font-label-md text-label-md border border-outline-variant hover:bg-surface-container-low">Advisory</button>
+</div>
+</div>
+<!-- Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Card 1: Critical -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex flex-col gap-sm hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-shadow">
+<div class="flex justify-between items-start">
+<div class="bg-error-container text-on-error-container px-xs py-1 rounded font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+                            CRITICAL
+                        </div>
+<span class="font-body-sm text-body-sm text-outline">2 mins ago</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-base">Phishing Campaign: Global Bank</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Mass email campaign mimicking password reset prompts. High success rate reported in EU regions.</p>
+</div>
+<div class="mt-auto pt-sm flex justify-between items-center border-t border-surface-container-high">
+<span class="font-label-md text-label-md text-primary">View Details</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2: Elevated -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex flex-col gap-sm hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-shadow">
+<div class="flex justify-between items-start">
+<div class="bg-surface-container-highest text-on-surface px-xs py-1 rounded font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                            ELEVATED
+                        </div>
+<span class="font-body-sm text-body-sm text-outline">15 mins ago</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-base">SMS Smishing: Delivery Services</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Fake package tracking links spreading via SMS, leading to credential harvesting pages.</p>
+</div>
+<div class="mt-auto pt-sm flex justify-between items-center border-t border-surface-container-high">
+<span class="font-label-md text-label-md text-primary">View Details</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Card 3: Advisory -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_2px_8px_rgba(0,0,0,0.04)] flex flex-col gap-sm hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition-shadow">
+<div class="flex justify-between items-start">
+<div class="bg-surface-container text-on-surface-variant px-xs py-1 rounded font-label-md text-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="info">info</span>
+                            ADVISORY
+                        </div>
+<span class="font-body-sm text-body-sm text-outline">1 hr ago</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-base">Tech Support Scam IPs</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">New cluster of malicious IPs identified associated with pop-up tech support frauds.</p>
+</div>
+<div class="mt-auto pt-sm flex justify-between items-center border-t border-surface-container-high">
+<span class="font-label-md text-label-md text-primary">View Details</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNavBar (Hidden on Desktop) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-all active:scale-90 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-all active:scale-90 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="search_check">search_check</span>
+<span class="font-label-md text-label-md mt-1">Checker</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-container-low transition-all active:scale-90 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-label-md text-label-md mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-all active:scale-90 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

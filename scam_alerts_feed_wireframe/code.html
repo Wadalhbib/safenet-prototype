@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Scam Alerts Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-primary-fixed-variant": "#474747",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "surface-container-highest": "#e1e2e4",
+                      "on-secondary-container": "#596372",
+                      "surface-tint": "#5e5e5e",
+                      "inverse-on-surface": "#f0f1f3",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "background": "#f8f9fb",
+                      "surface-variant": "#e1e2e4",
+                      "on-secondary-fixed": "#121c28",
+                      "on-primary-fixed": "#1b1b1b",
+                      "outline": "#7e7576",
+                      "on-surface-variant": "#4c4546",
+                      "primary-container": "#1b1b1b",
+                      "secondary-fixed": "#d9e3f4",
+                      "primary-fixed": "#e2e2e2",
+                      "on-tertiary-container": "#848484",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#000000",
+                      "surface-container-low": "#f3f4f6",
+                      "surface-bright": "#f8f9fb",
+                      "on-primary-container": "#848484",
+                      "inverse-surface": "#2e3132",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#cfc4c5",
+                      "on-secondary-fixed-variant": "#3e4755",
+                      "surface-dim": "#d9dadc",
+                      "on-background": "#191c1e",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "on-secondary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "surface": "#f8f9fb",
+                      "secondary": "#555f6d",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#e7e8ea",
+                      "secondary-container": "#d6e0f1",
+                      "primary": "#000000",
+                      "surface-container": "#edeef0",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#c6c6c6",
+                      "tertiary-container": "#1b1b1b",
+                      "secondary-fixed-dim": "#bdc7d8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "touch-target-min": "44px",
+                      "stack-sm": "8px",
+                      "unit": "4px",
+                      "stack-md": "16px",
+                      "gutter": "16px",
+                      "stack-lg": "24px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-sm pb-[56px] min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full h-[56px] top-0 sticky bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile z-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-on-surface" data-icon="shield">shield</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-surface">SafeNet</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-primary dark:text-on-surface hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-margin-mobile py-stack-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile mb-stack-md text-primary">Live Threat Feed</h1>
+<!-- Alert Cards Feed -->
+<div class="flex flex-col gap-stack-md">
+<!-- Critical Alert -->
+<article class="bg-surface-container-highest border-2 border-primary rounded-lg p-stack-md flex gap-gutter">
+<div class="w-12 h-12 bg-surface-variant border border-outline-variant flex-shrink-0 flex items-center justify-center relative overflow-hidden">
+<!-- Placeholder pattern -->
+<div class="absolute inset-0 border-t border-l border-outline-variant transform -rotate-45 scale-150 origin-top-left"></div>
+<div class="absolute inset-0 border-t border-l border-outline-variant transform rotate-45 scale-150 origin-bottom-left"></div>
+<span class="material-symbols-outlined text-primary relative z-10" data-icon="warning">warning</span>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-unit">
+<span class="font-label-bold text-label-bold text-primary">CRITICAL ALERT</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Just now</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-unit">Phishing Campaign: SafeNet Spoof</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active SMS phishing campaign mimicking SafeNet alerts detected. Do not click links in SMS.</p>
+</div>
+</article>
+<!-- High Alert -->
+<article class="bg-surface-container-high border border-outline rounded-lg p-stack-md flex gap-gutter">
+<div class="w-12 h-12 bg-surface-container-low border border-outline-variant flex-shrink-0 flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 border-t border-l border-outline-variant transform -rotate-45 scale-150 origin-top-left"></div>
+<div class="absolute inset-0 border-t border-l border-outline-variant transform rotate-45 scale-150 origin-bottom-left"></div>
+<span class="material-symbols-outlined text-on-surface-variant relative z-10" data-icon="credit_card">credit_card</span>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-unit">
+<span class="font-label-bold text-label-bold text-on-surface-variant">HIGH PRIORITY</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10m ago</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-unit">Fraudulent Banking App</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A fake banking application has been identified on third-party app stores. Avoid unofficial downloads.</p>
+</div>
+</article>
+<!-- Medium Alert -->
+<article class="bg-surface-container border border-outline-variant rounded-lg p-stack-md flex gap-gutter">
+<div class="w-12 h-12 bg-surface-container-low border border-outline-variant flex-shrink-0 flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 border-t border-l border-outline-variant transform -rotate-45 scale-150 origin-top-left"></div>
+<div class="absolute inset-0 border-t border-l border-outline-variant transform rotate-45 scale-150 origin-bottom-left"></div>
+<span class="material-symbols-outlined text-on-surface-variant relative z-10" data-icon="mail">mail</span>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-unit">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Suspicious Activity</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1h ago</span>
+</div>
+<h2 class="font-body-lg text-body-lg font-bold text-primary mb-unit">Email Extortion Scam</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Increase in extortion emails claiming compromised webcams. Ignore and delete.</p>
+</div>
+</article>
+<!-- Low Alert -->
+<article class="bg-surface-container-low border border-outline-variant rounded-lg p-stack-md flex gap-gutter opacity-80">
+<div class="w-12 h-12 bg-surface-container-lowest border border-outline-variant flex-shrink-0 flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 border-t border-l border-outline-variant transform -rotate-45 scale-150 origin-top-left"></div>
+<div class="absolute inset-0 border-t border-l border-outline-variant transform rotate-45 scale-150 origin-bottom-left"></div>
+<span class="material-symbols-outlined text-on-surface-variant relative z-10" data-icon="smartphone">smartphone</span>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-unit">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Advisory</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3h ago</span>
+</div>
+<h2 class="font-body-lg text-body-lg font-bold text-primary mb-unit">Robocall Surge</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Elevated volume of robocalls offering fake warranty extensions reported in your area.</p>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-surface border-t-2 border-primary dark:border-on-surface-variant h-[56px] z-50 md:hidden">
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-1/4 h-full">
+<span class="material-symbols-outlined mb-unit" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-1/4 h-full">
+<span class="material-symbols-outlined mb-unit" data-icon="search_check">search_check</span>
+<span class="font-label-sm text-label-sm">Checker</span>
+</button>
+<button class="flex flex-col items-center justify-center border-t-2 border-primary dark:border-on-surface text-primary dark:text-on-surface font-label-bold text-label-bold hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-1/4 h-full pt-[2px]">
+<span class="material-symbols-outlined mb-unit" data-icon="notifications" data-weight="fill" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-bold text-label-bold">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-1/4 h-full">
+<span class="material-symbols-outlined mb-unit" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+</body></html>

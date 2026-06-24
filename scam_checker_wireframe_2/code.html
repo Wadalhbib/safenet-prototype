@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Scam Checker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-tertiary-fixed": "#1b1b1b",
+                "tertiary-fixed": "#e2e2e2",
+                "on-primary-fixed-variant": "#474747",
+                "on-tertiary": "#ffffff",
+                "primary-fixed-dim": "#c6c6c6",
+                "surface-container-highest": "#e1e2e4",
+                "on-secondary-container": "#596372",
+                "surface-tint": "#5e5e5e",
+                "inverse-on-surface": "#f0f1f3",
+                "tertiary-fixed-dim": "#c6c6c6",
+                "background": "#f8f9fb",
+                "surface-variant": "#e1e2e4",
+                "on-secondary-fixed": "#121c28",
+                "on-primary-fixed": "#1b1b1b",
+                "outline": "#7e7576",
+                "on-surface-variant": "#4c4546",
+                "primary-container": "#1b1b1b",
+                "secondary-fixed": "#d9e3f4",
+                "primary-fixed": "#e2e2e2",
+                "on-tertiary-container": "#848484",
+                "on-error-container": "#93000a",
+                "tertiary": "#000000",
+                "surface-container-low": "#f3f4f6",
+                "surface-bright": "#f8f9fb",
+                "on-primary-container": "#848484",
+                "inverse-surface": "#2e3132",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "outline-variant": "#cfc4c5",
+                "on-secondary-fixed-variant": "#3e4755",
+                "surface-dim": "#d9dadc",
+                "on-background": "#191c1e",
+                "on-tertiary-fixed-variant": "#474747",
+                "on-secondary": "#ffffff",
+                "on-surface": "#191c1e",
+                "surface": "#f8f9fb",
+                "secondary": "#555f6d",
+                "on-primary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-high": "#e7e8ea",
+                "secondary-container": "#d6e0f1",
+                "primary": "#000000",
+                "surface-container": "#edeef0",
+                "on-error": "#ffffff",
+                "inverse-primary": "#c6c6c6",
+                "tertiary-container": "#1b1b1b",
+                "secondary-fixed-dim": "#bdc7d8"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-mobile": "20px",
+                "touch-target-min": "44px",
+                "stack-sm": "8px",
+                "unit": "4px",
+                "stack-md": "16px",
+                "gutter": "16px",
+                "stack-lg": "24px"
+        },
+        "fontFamily": {
+                "body-sm": [
+                        "Inter"
+                ],
+                "label-bold": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "label-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-bold": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "22px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: #f8f9fb;
+    color: #191c1e;
+    font-family: 'Inter', sans-serif;
+  }
+  .placeholder-x {
+    background-image: linear-gradient(to bottom right, transparent calc(50% - 1px), #D1D5DB, transparent calc(50% + 1px)),
+                      linear-gradient(to top right, transparent calc(50% - 1px), #D1D5DB, transparent calc(50% + 1px));
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background pb-[80px]">
+<!-- TopAppBar -->
+<header class="w-full h-[56px] top-0 sticky bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline z-40 flex items-center justify-between px-margin-mobile">
+<div class="flex items-center gap-stack-sm text-primary dark:text-on-surface hover:opacity-80 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-surface">SafeNet</h1>
+<div class="flex items-center gap-stack-sm text-primary dark:text-on-surface hover:opacity-80 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+</header>
+<main class="p-margin-mobile flex flex-col gap-stack-lg">
+<!-- Header Section -->
+<section class="flex flex-col gap-stack-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Scam Checker</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Paste suspicious content below for immediate analysis against our threat database.</p>
+</section>
+<!-- Segmented Control (Tabs) -->
+<div class="flex p-unit bg-surface-container-low border border-outline-variant rounded">
+<button class="flex-1 py-stack-sm font-label-bold text-label-bold text-primary border-2 border-primary bg-surface rounded min-h-touch-target-min">URL</button>
+<button class="flex-1 py-stack-sm font-label-bold text-label-bold text-secondary border border-transparent rounded min-h-touch-target-min hover:bg-surface-container-highest">Message</button>
+<button class="flex-1 py-stack-sm font-label-bold text-label-bold text-secondary border border-transparent rounded min-h-touch-target-min hover:bg-surface-container-highest">Phone</button>
+</div>
+<!-- Input Area -->
+<section class="flex flex-col gap-stack-sm">
+<label class="font-label-bold text-label-bold text-on-surface" for="scam-input">Target URL</label>
+<div class="relative">
+<textarea class="w-full p-stack-md bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary rounded font-body-sm text-body-sm resize-none" id="scam-input" placeholder="e.g., https://suspicious-link.com/login" rows="5"></textarea>
+</div>
+<button id="analyze-btn" class="w-full min-h-touch-target-min mt-stack-sm border-2 border-primary text-primary font-label-bold text-label-bold rounded flex items-center justify-center gap-stack-sm active:scale-95 transition-transform hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span>
+        Analyze Now
+      </button>
+</section>
+<!-- How it works (Bento Grid Style for Wireframe) -->
+<section class="flex flex-col gap-stack-md mt-stack-md">
+<h3 class="font-headline-md text-headline-md text-primary">How Analysis Works</h3>
+<div class="grid grid-cols-2 gap-stack-md">
+<!-- Box 1 -->
+<div class="bg-surface-container-low border border-outline-variant p-stack-md rounded flex flex-col gap-stack-sm">
+<div class="w-8 h-8 border border-outline rounded flex items-center justify-center bg-surface">
+<span class="material-symbols-outlined text-secondary" data-icon="policy">policy</span>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface">Database Match</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Checks against global threat intelligence registries.</p>
+</div>
+<!-- Box 2 -->
+<div class="bg-surface-container-low border border-outline-variant p-stack-md rounded flex flex-col gap-stack-sm">
+<div class="w-8 h-8 border border-outline rounded flex items-center justify-center bg-surface">
+<span class="material-symbols-outlined text-secondary" data-icon="code">code</span>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface">Heuristic Scan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Analyzes patterns typical of phishing attempts.</p>
+</div>
+<!-- Box 3 (Full Width) -->
+<div class="col-span-2 bg-surface-container-low border border-outline-variant p-stack-md rounded flex flex-col gap-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<div class="w-8 h-8 border border-outline rounded flex items-center justify-center bg-surface">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user">verified_user</span>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface">Instant Report</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receive a detailed breakdown of risk factors, domain age, and SSL certificate validity within seconds to make informed decisions.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-surface border-t-2 border-primary dark:border-on-surface-variant z-50 h-[56px] md:hidden">
+<!-- Inactive: Home -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-unit">Home</span>
+</a>
+<!-- Active: Checker -->
+<a class="flex flex-col items-center justify-center border-t-2 border-primary dark:border-on-surface text-primary dark:text-on-surface font-label-bold text-label-bold hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-full h-full -mt-[2px]" href="#">
+<span class="material-symbols-outlined" data-icon="search_check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search_check</span>
+<span class="mt-unit">Checker</span>
+</a>
+<!-- Inactive: Alerts -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-label-sm mt-unit">Alerts</span>
+</a>
+<!-- Inactive: Profile -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-unit">Profile</span>
+</a>
+</nav>
+<script>
+    document.getElementById('analyze-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        const input = document.getElementById('scam-input');
+        if (!input.value.trim()) {
+            input.classList.add('border-error');
+            setTimeout(() => input.classList.remove('border-error'), 500);
+            return;
+        }
+
+        const btn = this;
+        btn.disabled = true;
+        btn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: inline-block;">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" style="opacity: 0.25;"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" style="opacity: 0.75;"></path>
+            </svg>
+            Analyzing...
+        `;
+        btn.classList.add('opacity-80', 'cursor-not-allowed');
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = `<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span> Analyze Now`;
+            btn.classList.remove('opacity-80', 'cursor-not-allowed');
+            input.value = '';
+            
+            if (window.parent) {
+                window.parent.postMessage({ type: 'app-navigate', screenId: 'analysis_result' }, '*');
+            }
+        }, 1500);
+    });
+</script>
+</body></html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-secondary-container": "#596372",
+                    "surface-tint": "#5e5e5e",
+                    "inverse-on-surface": "#f0f1f3",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "background": "#f8f9fb",
+                    "surface-variant": "#e1e2e4",
+                    "on-secondary-fixed": "#121c28",
+                    "on-primary-fixed": "#1b1b1b",
+                    "outline": "#7e7576",
+                    "on-surface-variant": "#4c4546",
+                    "primary-container": "#1b1b1b",
+                    "secondary-fixed": "#d9e3f4",
+                    "primary-fixed": "#e2e2e2",
+                    "on-tertiary-container": "#848484",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#000000",
+                    "surface-container-low": "#f3f4f6",
+                    "surface-bright": "#f8f9fb",
+                    "on-primary-container": "#848484",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#cfc4c5",
+                    "on-secondary-fixed-variant": "#3e4755",
+                    "surface-dim": "#d9dadc",
+                    "on-background": "#191c1e",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "surface": "#f8f9fb",
+                    "secondary": "#555f6d",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8ea",
+                    "secondary-container": "#d6e0f1",
+                    "primary": "#000000",
+                    "surface-container": "#edeef0",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#c6c6c6",
+                    "tertiary-container": "#1b1b1b",
+                    "secondary-fixed-dim": "#bdc7d8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "touch-target-min": "44px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "stack-md": "16px",
+                    "gutter": "16px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "label-bold": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-bold": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "22px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface h-screen w-full flex flex-col font-body-sm overflow-x-hidden antialiased">
+<!-- Top Navigation Container (Transactional - Suppressed Global Nav) -->
+<header class="w-full flex items-center px-margin-mobile h-[56px] flex-shrink-0">
+<button aria-label="Go back" class="flex items-center justify-center min-h-touch-target-min min-w-[44px] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex-1"></div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col px-margin-mobile pt-stack-lg pb-margin-mobile max-w-md mx-auto w-full">
+<!-- Heading Section -->
+<div class="mb-stack-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-stack-sm">Sign In</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Access your SafeNet dashboard.</p>
+</div>
+<!-- Form Section -->
+<form class="flex flex-col gap-stack-md flex-1">
+<!-- Email Input -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-bold text-label-bold text-primary" for="email">Email Address</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">mail</span>
+<input class="w-full h-touch-target-min pl-10 pr-3 bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-DEFAULT font-body-sm text-body-sm text-primary placeholder-on-surface-variant transition-colors" id="email" name="email" placeholder="admin@safenet.io" required="" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-bold text-label-bold text-primary" for="password">Password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">lock</span>
+<input class="w-full h-touch-target-min pl-10 pr-10 bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-DEFAULT font-body-sm text-body-sm text-primary placeholder-on-surface-variant transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-3 text-outline hover:text-primary transition-colors focus:outline-none flex items-center justify-center h-full w-touch-target-min" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Forgot Password Link -->
+<div class="flex justify-end">
+<a class="font-label-bold text-label-bold text-primary hover:opacity-80 transition-opacity" href="#">Forgot Password?</a>
+</div>
+<div class="flex-1"></div>
+<!-- Primary Action -->
+<div class="mt-stack-lg mb-stack-md">
+<button class="w-full h-touch-target-min flex items-center justify-center border-2 border-primary bg-primary text-on-primary font-headline-md text-headline-md rounded-DEFAULT hover:opacity-90 active:scale-95 transition-all" type="submit">
+                    Sign In
+                </button>
+</div>
+</form>
+<!-- Secondary Action (Sign Up) -->
+<div class="flex justify-center items-center mt-auto pb-stack-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Don't have an account? 
+                <a class="font-label-bold text-label-bold text-primary ml-1 hover:underline" href="#">Sign Up</a>
+</p>
+</div>
+</main>
+<!-- Suppressed Bottom Navigation for Login Flow -->
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        if (!email || !password) return;
+        
+        const btn = this.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: inline-block;">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" style="opacity: 0.25;"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" style="opacity: 0.75;"></path>
+            </svg>
+            Signing In...
+        `;
+        btn.classList.add('opacity-80', 'cursor-not-allowed');
+        
+        setTimeout(() => {
+            if (window.parent) {
+                window.parent.postMessage({ type: 'app-navigate', screenId: 'dashboard' }, '*');
+            }
+        }, 1200);
+    });
+</script>
+</body></html>

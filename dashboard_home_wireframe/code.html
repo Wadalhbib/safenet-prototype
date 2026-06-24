@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - SafeNet</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<!-- Tailwind Config injected from system prompt -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c6c5cf",
+                    "inverse-surface": "#2f3132",
+                    "on-secondary-fixed": "#1a1b22",
+                    "background": "#f9f9fa",
+                    "on-surface-variant": "#47464b",
+                    "secondary-fixed": "#e3e1ec",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#838487",
+                    "surface-dim": "#dadadb",
+                    "on-secondary-fixed-variant": "#46464e",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#c6c6c9",
+                    "secondary": "#5d5e66",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-container": "#63646c",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "surface-variant": "#e2e2e3",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f9f9fa",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#e4e1e6",
+                    "surface-container": "#eeeeef",
+                    "on-background": "#1a1c1d",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#000000",
+                    "primary": "#000000",
+                    "inverse-primary": "#c8c5ca",
+                    "primary-fixed-dim": "#c8c5ca",
+                    "tertiary-container": "#1a1c1e",
+                    "surface-container-high": "#e8e8e9",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#858387",
+                    "surface-container-low": "#f3f3f4",
+                    "on-primary-fixed-variant": "#47464a",
+                    "secondary-container": "#e3e1ec",
+                    "outline": "#77767b",
+                    "surface": "#f9f9fa",
+                    "tertiary-fixed": "#e2e2e5",
+                    "surface-tint": "#5f5e61",
+                    "on-tertiary-fixed": "#1a1c1e",
+                    "surface-container-highest": "#e2e2e3",
+                    "outline-variant": "#c8c5cb",
+                    "on-primary-fixed": "#1b1b1e",
+                    "primary-container": "#1b1b1e",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1a1c1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "mono-label": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "mono-label": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-sm": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface-container-low h-screen w-64 fixed left-0 top-0 flex flex-col border-r border-outline-variant h-full py-stack-lg z-40 hidden md:flex">
+<!-- Header -->
+<div class="px-gutter mb-stack-lg flex flex-col gap-unit">
+<div class="flex items-center gap-stack-sm">
+<div class="w-8 h-8 bg-surface-variant flex items-center justify-center relative overflow-hidden" title="SafeNet Logo">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">SafeNet</h1>
+</div>
+<span class="font-mono-label text-mono-label text-secondary uppercase tracking-widest pl-[40px]">Cyber Ops</span>
+</div>
+<!-- CTA -->
+<div class="px-gutter mb-stack-lg">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-2 px-4 flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors duration-150 ease-in-out">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                New Scan
+            </button>
+</div>
+<!-- Main Navigation -->
+<div class="flex-1 px-stack-sm flex flex-col gap-unit">
+<!-- Active Tab: Home -->
+<a class="flex items-center gap-stack-sm px-4 py-2 text-primary font-bold bg-surface-container-highest rounded-DEFAULT duration-150 ease-in-out cursor-pointer font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+                Home
+            </a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-stack-sm px-4 py-2 text-on-surface-variant hover:bg-surface-variant transition-all rounded-DEFAULT duration-150 ease-in-out cursor-pointer font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+                Checker
+            </a>
+<a class="flex items-center gap-stack-sm px-4 py-2 text-on-surface-variant hover:bg-surface-variant transition-all rounded-DEFAULT duration-150 ease-in-out cursor-pointer font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                Alerts
+            </a>
+<a class="flex items-center gap-stack-sm px-4 py-2 text-on-surface-variant hover:bg-surface-variant transition-all rounded-DEFAULT duration-150 ease-in-out cursor-pointer font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                Profile
+            </a>
+</div>
+<!-- Footer Navigation -->
+<div class="px-stack-sm flex flex-col gap-unit mt-auto pt-stack-lg border-t border-outline-variant mx-gutter">
+<a class="flex items-center gap-stack-sm px-4 py-2 text-on-surface-variant hover:bg-surface-variant transition-all rounded-DEFAULT duration-150 ease-in-out cursor-pointer font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+                Support
+            </a>
+<a class="flex items-center gap-stack-sm px-4 py-2 text-on-surface-variant hover:bg-surface-variant transition-all rounded-DEFAULT duration-150 ease-in-out cursor-pointer font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop flex flex-col gap-stack-lg max-w-7xl w-full">
+<!-- Header & Search Area -->
+<header class="flex flex-col gap-stack-md w-full">
+<h2 class="font-headline-lg text-headline-lg text-primary">System Overview</h2>
+<div class="relative w-full max-w-2xl">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant bg-surface-container-lowest text-primary placeholder:text-secondary focus:outline-none focus:border-2 focus:border-primary font-body-md text-body-md transition-all rounded-none" placeholder="Search IP addresses, hostnames, or incident IDs..." type="text"/>
+</div>
+</header>
+<!-- Quick Actions Grid (Level 2 Depth) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md flex flex-col gap-stack-sm hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-unit">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">radar</span>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Vulnerability Scan</h3>
+<p class="font-body-md text-body-md text-secondary">Initiate a deep network diagnostic across selected clusters.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md flex flex-col gap-stack-sm hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-unit">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">report</span>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Log Incident</h3>
+<p class="font-body-md text-body-md text-secondary">Manually record a suspected breach or anomaly for review.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md flex flex-col gap-stack-sm hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-unit">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">monitoring</span>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Active Alerts</h3>
+<p class="font-body-md text-body-md text-secondary">Review real-time threat intelligence and automated flags.</p>
+</div>
+</section>
+<!-- Recent Activity Data Table -->
+<section class="flex flex-col gap-stack-sm mt-stack-md">
+<h3 class="font-headline-sm text-headline-sm text-primary border-b border-primary pb-unit w-max">Recent Activity</h3>
+<div class="border border-outline-variant bg-surface-container-lowest overflow-hidden">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 px-stack-md py-stack-sm bg-surface-container-low border-b border-outline-variant font-label-md text-label-md text-secondary uppercase tracking-wider">
+<div class="col-span-2">Severity</div>
+<div class="col-span-3">Timestamp (UTC)</div>
+<div class="col-span-5">Event Description</div>
+<div class="col-span-2 text-right">Source</div>
+</div>
+<!-- Table Rows -->
+<div class="flex flex-col">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-4 px-stack-md py-stack-md border-b border-outline-variant items-center hover:bg-surface-container transition-colors cursor-default">
+<div class="col-span-2 flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-mono-label text-mono-label text-primary">HIGH</span>
+</div>
+<div class="col-span-3 font-mono-label text-mono-label text-secondary">2023-10-27 14:32:01</div>
+<div class="col-span-5 font-body-md text-body-md text-primary truncate" title="Unauthorized access attempt detected on edge router fw-ext-01">Unauthorized access attempt detected on edge router fw-ext-01</div>
+<div class="col-span-2 text-right font-mono-label text-mono-label text-secondary">192.168.1.104</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-4 px-stack-md py-stack-md border-b border-outline-variant items-center hover:bg-surface-container transition-colors cursor-default">
+<div class="col-span-2 flex items-center gap-2">
+<div class="w-2 h-2 border border-outline rounded-full bg-surface-container-lowest"></div>
+<span class="font-mono-label text-mono-label text-secondary">LOW</span>
+</div>
+<div class="col-span-3 font-mono-label text-mono-label text-secondary">2023-10-27 13:15:44</div>
+<div class="col-span-5 font-body-md text-body-md text-primary truncate" title="Routine port scan completed by automated service account">Routine port scan completed by automated service account</div>
+<div class="col-span-2 text-right font-mono-label text-mono-label text-secondary">sys_scanner</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-4 px-stack-md py-stack-md items-center hover:bg-surface-container transition-colors cursor-default">
+<div class="col-span-2 flex items-center gap-2">
+<div class="w-2 h-2 bg-secondary rounded-full"></div>
+<span class="font-mono-label text-mono-label text-secondary-fixed-dim">MED</span>
+</div>
+<div class="col-span-3 font-mono-label text-mono-label text-secondary">2023-10-27 11:02:19</div>
+<div class="col-span-5 font-body-md text-body-md text-primary truncate" title="Unexpected payload size originating from legacy database cluster">Unexpected payload size originating from legacy database cluster</div>
+<div class="col-span-2 text-right font-mono-label text-mono-label text-secondary">db_cluster_a</div>
+</div>
+</div>
+</div>
+<!-- Pagination / View All -->
+<div class="flex justify-end mt-unit">
+<button class="text-secondary hover:text-primary font-label-md text-label-md flex items-center gap-1 transition-colors">
+                    View Full Log
+                    <span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>

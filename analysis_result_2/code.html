@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Analysis Result</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "primary-container": "#0047ab",
+                            "inverse-surface": "#213145",
+                            "on-tertiary": "#ffffff",
+                            "primary-fixed-dim": "#b1c5ff",
+                            "surface-container-highest": "#d3e4fe",
+                            "outline-variant": "#c3c6d5",
+                            "surface-bright": "#f8f9ff",
+                            "on-secondary-fixed": "#001a42",
+                            "on-surface": "#0b1c30",
+                            "on-secondary-fixed-variant": "#004395",
+                            "error": "#ba1a1a",
+                            "surface-dim": "#cbdbf5",
+                            "surface-container-low": "#eff4ff",
+                            "error-container": "#ffdad6",
+                            "outline": "#737784",
+                            "on-primary-container": "#a5bdff",
+                            "on-secondary-container": "#fefcff",
+                            "on-surface-variant": "#434653",
+                            "surface-tint": "#2559bd",
+                            "tertiary-fixed-dim": "#ffb4ab",
+                            "secondary": "#0058be",
+                            "on-primary": "#ffffff",
+                            "secondary-fixed-dim": "#adc6ff",
+                            "secondary-container": "#2170e4",
+                            "surface-container-lowest": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "inverse-primary": "#b1c5ff",
+                            "on-tertiary-fixed": "#410002",
+                            "on-tertiary-container": "#ffa79e",
+                            "on-error": "#ffffff",
+                            "on-secondary": "#ffffff",
+                            "primary": "#00327d",
+                            "secondary-fixed": "#d8e2ff",
+                            "inverse-on-surface": "#eaf1ff",
+                            "tertiary": "#740007",
+                            "on-background": "#0b1c30",
+                            "on-primary-fixed": "#001946",
+                            "tertiary-fixed": "#ffdad6",
+                            "on-tertiary-fixed-variant": "#93000b",
+                            "surface-variant": "#d3e4fe",
+                            "primary-fixed": "#dae2ff",
+                            "on-primary-fixed-variant": "#00419e",
+                            "surface-container-high": "#dce9ff",
+                            "surface": "#f8f9ff",
+                            "surface-container": "#e5eeff",
+                            "tertiary-container": "#9f000d",
+                            "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "xs": "8px",
+                            "md": "16px",
+                            "margin-mobile": "20px",
+                            "xl": "32px",
+                            "gutter": "16px",
+                            "lg": "24px",
+                            "sm": "12px",
+                            "base": "4px"
+                    },
+                    "fontFamily": {
+                            "headline-md": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "headline-xl-mobile": ["Inter"],
+                            "body-md": ["Inter"],
+                            "headline-xl": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "label-md": ["Inter"],
+                            "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pulse-animation {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(186, 26, 26, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-on-secondary-fixed flat no shadows z-50">
+<div class="flex justify-between items-center px-margin-mobile h-14 w-full">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors active:scale-95 transition-transform p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile font-bold text-primary dark:text-primary-fixed-dim">SafeNet</h1>
+<button class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors active:scale-95 transition-transform p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas (Linear/Transactional - No BottomNav) -->
+<main class="flex-grow flex flex-col px-margin-mobile py-lg max-w-2xl mx-auto w-full relative z-10">
+<!-- Hero Warning Section -->
+<section class="flex flex-col items-center justify-center mb-xl text-center pt-md">
+<div class="w-24 h-24 bg-error-container rounded-full flex items-center justify-center mb-md pulse-animation relative">
+<span class="material-symbols-outlined text-[48px] text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="absolute inset-0 rounded-full border-2 border-error opacity-20"></div>
+</div>
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile text-error mb-xs">High Risk Detected!</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm">Phishing attempt found in URL.</p>
+</section>
+<!-- Threat Details Bento -->
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm mb-lg">
+<div class="flex items-start gap-md mb-md pb-md border-b border-surface-variant">
+<div class="p-sm bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">link</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-label-md text-label-md text-outline uppercase tracking-wider mb-base">Scanned URL</p>
+<p class="font-body-md text-body-md text-on-surface truncate font-mono bg-surface-bright p-2 rounded border border-surface-variant">http://secure-login-update-account.com/auth</p>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Why is this dangerous?</h3>
+<ul class="space-y-sm">
+<li class="flex items-start gap-sm bg-error-container/30 p-sm rounded-lg">
+<span class="material-symbols-outlined text-error mt-0.5" style="font-variation-settings: 'FILL' 1;">public_off</span>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Suspicious Domain</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Domain was registered recently and mimics a known banking service.</p>
+</div>
+</li>
+<li class="flex items-start gap-sm bg-surface-container p-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">group</span>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Community Reported</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Flagged by 42 other SafeNet users in the last hour.</p>
+</div>
+</li>
+<li class="flex items-start gap-sm bg-surface-container p-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">gpp_bad</span>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Missing SSL</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Connection is not encrypted, risking credential theft.</p>
+</div>
+</li>
+</ul>
+</section>
+<!-- Spacer to push actions to bottom if needed -->
+<div class="flex-grow"></div>
+<!-- Action Area -->
+<section class="flex flex-col gap-md mt-lg pb-xl">
+<button class="w-full h-[56px] bg-error hover:bg-error/90 text-on-error font-body-lg text-body-lg font-semibold rounded-lg shadow-[0_4px_14px_0_rgba(186,26,26,0.39)] active:scale-95 transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">block</span>
+                Block &amp; Report
+            </button>
+<button class="w-full h-[48px] bg-transparent border border-outline hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md rounded-lg active:scale-95 transition-all flex items-center justify-center">
+                I trust this (Proceed anyway)
+            </button>
+</section>
+</main>
+</body></html>

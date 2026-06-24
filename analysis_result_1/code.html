@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Scan Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b1c5ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#93000b",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#a5bdff",
+                        "outline-variant": "#c3c6d5",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#2559bd",
+                        "background": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#737784",
+                        "tertiary": "#740007",
+                        "secondary-container": "#2170e4",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-variant": "#d3e4fe",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#410002",
+                        "on-surface-variant": "#434653",
+                        "on-primary-fixed": "#001946",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#00419e",
+                        "primary-fixed": "#dae2ff",
+                        "primary-container": "#0047ab",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#00327d",
+                        "tertiary-container": "#9f000d",
+                        "on-surface": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#0058be",
+                        "inverse-primary": "#b1c5ff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-container": "#ffa79e",
+                        "on-background": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "xs": "8px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row">
+<!-- TopAppBar (Mobile Only) -->
+<header class="md:hidden w-full top-0 sticky bg-surface dark:bg-on-secondary-fixed shadow-[0_4px_12px_rgba(0,0,0,0.05)] z-50">
+<div class="flex justify-between items-center px-margin-mobile h-14 w-full">
+<button aria-label="Menu" class="text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">shield</span>
+</button>
+<div class="font-headline-xl-mobile text-headline-xl-mobile font-bold text-primary dark:text-primary-fixed-dim">
+                SafeNet
+            </div>
+<button aria-label="Notifications" class="text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- SideNav (Desktop Only) -->
+<nav class="hidden md:flex flex-col w-64 bg-surface border-r border-outline-variant/30 min-h-screen sticky top-0 px-lg py-xl z-40">
+<div class="flex items-center gap-xs mb-xl">
+<span class="material-symbols-outlined text-primary text-3xl">shield</span>
+<span class="font-headline-xl text-headline-xl font-bold text-primary">SafeNet</span>
+</div>
+<div class="flex flex-col gap-sm">
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg bg-primary-container text-on-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search_check</span>
+<span class="font-label-md text-label-md">Checker</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 p-margin-mobile md:p-xl pb-32 md:pb-xl max-w-5xl mx-auto w-full">
+<!-- Breadcrumb / Back -->
+<div class="mb-lg">
+<button class="flex items-center gap-xs text-secondary hover:text-primary transition-colors font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+                Back to Dashboard
+            </button>
+</div>
+<!-- Hero Warning Section -->
+<section class="bg-error-container rounded-xl p-lg md:p-xl mb-xl flex flex-col md:flex-row items-center gap-lg border border-error/20 shadow-md">
+<div class="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 bg-error rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(186,26,26,0.3)]">
+<span class="material-symbols-outlined text-on-error text-6xl md:text-8xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h1 class="font-headline-xl text-headline-xl text-on-error-container mb-xs">High Risk Detected!</h1>
+<p class="font-body-lg text-body-lg text-on-error-container/80 mb-md">The scanned URL exhibits multiple indicators of malicious activity. Proceeding is strongly discouraged.</p>
+<div class="inline-flex items-center gap-sm bg-surface/50 px-md py-xs rounded-lg border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">link</span>
+<span class="font-body-md text-body-md text-on-surface truncate max-w-[200px] md:max-w-md">http://suspicious-login-update-security-alert.com/auth</span>
+</div>
+</div>
+</section>
+<!-- Threat Details Bento Grid -->
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-lg">Threat Analysis</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<!-- Card 1: Suspicious Domain -->
+<div class="bg-surface rounded-xl p-lg border border-outline-variant/30 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col items-start hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-shadow">
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-error-container" style="font-variation-settings: 'FILL' 1;">public_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Suspicious Domain</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-1">The domain was registered recently (less than 7 days ago) and mimics a well-known financial institution.</p>
+<div class="mt-md bg-surface-container-low px-sm py-xs rounded text-error font-label-md text-label-md flex items-center gap-xs w-full">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> Critical Severity
+                </div>
+</div>
+<!-- Card 2: Community Reported -->
+<div class="bg-surface rounded-xl p-lg border border-outline-variant/30 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col items-start hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-shadow">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Community Reported</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Flagged by 42 SafeNet users in the last 24 hours for phishing attempts and credential harvesting.</p>
+<div class="mt-md bg-surface-container-low px-sm py-xs rounded text-tertiary font-label-md text-label-md flex items-center gap-xs w-full">
+<span class="material-symbols-outlined text-[16px]">report</span> High Severity
+                </div>
+</div>
+<!-- Card 3: Missing SSL -->
+<div class="bg-surface rounded-xl p-lg border border-outline-variant/30 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col items-start hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-shadow">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-surface-variant">lock_open</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Missing SSL</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Connection is not encrypted. Any data entered on this page can be intercepted by third parties.</p>
+<div class="mt-md bg-surface-container-low px-sm py-xs rounded text-on-surface-variant font-label-md text-label-md flex items-center gap-xs w-full">
+<span class="material-symbols-outlined text-[16px]">info</span> Medium Severity
+                </div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col md:flex-row gap-md items-center justify-end mt-xl pt-lg border-t border-outline-variant/30">
+<button class="w-full md:w-auto px-lg py-md rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors h-12 flex items-center justify-center">
+                I trust this URL
+            </button>
+<button class="w-full md:w-auto px-lg py-md rounded-lg bg-error text-on-error font-label-md text-label-md hover:opacity-90 transition-opacity h-12 flex items-center justify-center gap-sm shadow-[0_4px_12px_rgba(186,26,26,0.2)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">block</span>
+                Block &amp; Report
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search_check</span>
+<span class="font-label-md text-label-md mt-1">Checker</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-md text-label-md mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

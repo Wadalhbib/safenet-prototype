@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-secondary-container": "#596372",
+                        "surface-tint": "#5e5e5e",
+                        "inverse-on-surface": "#f0f1f3",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "background": "#f8f9fb",
+                        "surface-variant": "#e1e2e4",
+                        "on-secondary-fixed": "#121c28",
+                        "on-primary-fixed": "#1b1b1b",
+                        "outline": "#7e7576",
+                        "on-surface-variant": "#4c4546",
+                        "primary-container": "#1b1b1b",
+                        "secondary-fixed": "#d9e3f4",
+                        "primary-fixed": "#e2e2e2",
+                        "on-tertiary-container": "#848484",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary-container": "#848484",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary-fixed-variant": "#3e4755",
+                        "surface-dim": "#d9dadc",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "surface": "#f8f9fb",
+                        "secondary": "#555f6d",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "secondary-container": "#d6e0f1",
+                        "primary": "#000000",
+                        "surface-container": "#edeef0",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c6c6c6",
+                        "tertiary-container": "#1b1b1b",
+                        "secondary-fixed-dim": "#bdc7d8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "touch-target-min": "44px",
+                        "stack-sm": "8px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .placeholder-cross {
+            background: linear-gradient(to top left, transparent calc(50% - 1px), #D1D5DB calc(50% - 1px), #D1D5DB calc(50% + 1px), transparent calc(50% + 1px)),
+                        linear-gradient(to top right, transparent calc(50% - 1px), #D1D5DB calc(50% - 1px), #D1D5DB calc(50% + 1px), transparent calc(50% + 1px));
+            background-color: #F3F4F6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-sm pb-[56px] md:hidden">
+<!-- TopAppBar -->
+<header class="w-full h-[56px] top-0 sticky bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile w-full z-40">
+<button aria-label="Leading Action" class="h-touch-target-min w-touch-target-min flex items-center justify-center text-primary dark:text-on-surface hover:opacity-80 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-surface tracking-tight">SafeNet</h1>
+<button aria-label="Trailing Action" class="h-touch-target-min w-touch-target-min flex items-center justify-center text-primary dark:text-on-surface hover:opacity-80 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col px-margin-mobile py-stack-lg gap-stack-lg">
+<!-- User Profile Section -->
+<section class="flex flex-col items-center gap-stack-sm text-center">
+<div aria-label="User Avatar Placeholder" class="w-24 h-24 rounded-full border border-outline placeholder-cross flex items-center justify-center mb-stack-sm overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A striking digital installation art piece featuring a modern, highly detailed portrait of a user. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by subtle grayscale tones. The mood is secure, professional, and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiK1XgXXbv-PxdU8rAzVZKyyXNgUjjRYCVB7JMTJNaIk3bAOrp1FvEKWB0RAj0PVGbJvw8mLnP-Uwto02XulsjpYtjKY6DXr71Vv_RltmSqtDTeEByUKWDIBny0fQtrU2rXDmaqt64yVZUXxDd-bqihCJT8zHJwuMydyirjqNLTveH5oItUKneRW29VSMb8jtTJOWsXUFEhzAaH9SBHYV9m8f64_XJc5YlY8IacEH9qunQxSNYoQ_eDhRShZHN6a79-dyupGwEsFs"/>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Alex Mercer</h2>
+<div class="bg-surface-container-low border border-outline px-3 py-1 rounded flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="verified">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Identity Verified</span>
+</div>
+</section>
+<!-- Separator -->
+<div class="w-full h-[1px] bg-outline-variant my-stack-sm"></div>
+<!-- My Reports Section -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">My Reports</h3>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">3 Active</span>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Report Card 1 -->
+<div class="bg-surface-container-lowest border border-outline p-stack-md rounded flex flex-col gap-stack-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-bold text-label-bold text-on-surface">RPT-204-X</span>
+<div class="bg-surface-container-low px-2 py-0.5 border border-outline-variant flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="font-label-sm text-label-sm text-on-surface">In Review</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Suspicious network activity detected on node Alpha.</p>
+</div>
+<!-- Report Card 2 -->
+<div class="bg-surface-container-lowest border border-outline p-stack-md rounded flex flex-col gap-stack-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-bold text-label-bold text-on-surface">RPT-203-Y</span>
+<div class="bg-surface-container-low px-2 py-0.5 border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface">Resolved</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Phishing attempt flagged and quarantined.</p>
+</div>
+<!-- Report Card 3 -->
+<div class="bg-surface-container-lowest border border-outline p-stack-md rounded flex flex-col gap-stack-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-bold text-label-bold text-on-surface">RPT-201-Z</span>
+<div class="bg-surface-container-low px-2 py-0.5 border border-outline-variant flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-outline"></div>
+<span class="font-label-sm text-label-sm text-on-surface">Archived</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Routine system diagnostic scan completed.</p>
+</div>
+</div>
+<button class="w-full h-touch-target-min border border-primary text-primary font-label-bold text-label-bold uppercase tracking-wider flex items-center justify-center hover:bg-surface-container-low active:scale-[0.98] transition-all">
+                View All Reports
+            </button>
+</section>
+<!-- Separator -->
+<div class="w-full h-[1px] bg-outline-variant my-stack-sm"></div>
+<!-- Notification Settings Section -->
+<section class="flex flex-col gap-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Notification Settings</h3>
+<div class="flex flex-col border border-outline bg-surface-container-lowest">
+<!-- Setting 1 -->
+<div class="flex items-center justify-between p-stack-md border-b border-outline-variant">
+<span class="font-body-lg text-body-lg text-on-surface">Push Alerts</span>
+<button aria-label="Toggle Push Alerts" aria-pressed="true" class="w-10 h-6 bg-primary rounded-full relative transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background">
+<span class="absolute right-1 top-1 w-4 h-4 bg-on-primary rounded-full transition-transform"></span>
+</button>
+</div>
+<!-- Setting 2 -->
+<div class="flex items-center justify-between p-stack-md border-b border-outline-variant">
+<span class="font-body-lg text-body-lg text-on-surface">Email Summaries</span>
+<button aria-label="Toggle Email Summaries" aria-pressed="false" class="w-10 h-6 bg-surface-container-highest border border-outline rounded-full relative transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background">
+<span class="absolute left-1 top-1 w-4 h-4 bg-outline rounded-full transition-transform"></span>
+</button>
+</div>
+<!-- Setting 3 -->
+<div class="flex items-center justify-between p-stack-md">
+<span class="font-body-lg text-body-lg text-on-surface">SMS Critical Warnings</span>
+<button aria-label="Toggle SMS Warnings" aria-pressed="true" class="w-10 h-6 bg-primary rounded-full relative transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background">
+<span class="absolute right-1 top-1 w-4 h-4 bg-on-primary rounded-full transition-transform"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Log Out Action -->
+<section class="mt-auto pt-stack-lg pb-stack-md">
+<button id="logout-btn" class="w-full h-touch-target-min border-2 border-primary text-primary font-label-bold text-label-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-surface-container-low active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+                Log Out
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 h-[56px] flex justify-around items-center bg-surface dark:bg-surface border-t-2 border-primary dark:border-on-surface-variant">
+<button aria-label="Home" class="h-full flex-1 flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button aria-label="Checker" class="h-full flex-1 flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="search_check">search_check</span>
+<span class="font-label-sm text-label-sm">Checker</span>
+</button>
+<button aria-label="Alerts" class="h-full flex-1 flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low dark:hover:bg-surface-container-highest active:scale-95 transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</button>
+<button aria-current="page" aria-label="Profile" class="h-full flex-1 flex flex-col items-center justify-center border-t-2 border-primary dark:border-on-surface text-primary dark:text-on-surface font-label-bold text-label-bold bg-surface dark:bg-surface">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple toggle interactions for wireframe demonstration
+        document.querySelectorAll('button[aria-pressed]').forEach(button => {
+            button.addEventListener('click', () => {
+                const isPressed = button.getAttribute('aria-pressed') === 'true';
+                button.setAttribute('aria-pressed', !isPressed);
+                
+                if (isPressed) {
+                    // Turn off
+                    button.classList.remove('bg-primary');
+                    button.classList.add('bg-surface-container-highest', 'border', 'border-outline');
+                    const span = button.querySelector('span');
+                    span.classList.remove('right-1', 'bg-on-primary');
+                    span.classList.add('left-1', 'bg-outline');
+                } else {
+                    // Turn on
+                    button.classList.add('bg-primary');
+                    button.classList.remove('bg-surface-container-highest', 'border', 'border-outline');
+                    const span = button.querySelector('span');
+                    span.classList.add('right-1', 'bg-on-primary');
+                    span.classList.remove('left-1', 'bg-outline');
+                }
+            });
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (window.parent) {
+                window.parent.postMessage({ type: 'app-navigate', screenId: 'login' }, '*');
+            }
+        });
+    </script>
+</body></html>

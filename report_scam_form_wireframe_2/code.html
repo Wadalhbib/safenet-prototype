@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Incident - SafeNet</title>
+<!-- Tailwind CSS with specific configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#c6c5cf",
+                      "inverse-surface": "#2f3132",
+                      "on-secondary-fixed": "#1a1b22",
+                      "background": "#f9f9fa",
+                      "on-surface-variant": "#47464b",
+                      "secondary-fixed": "#e3e1ec",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-container": "#838487",
+                      "surface-dim": "#dadadb",
+                      "on-secondary-fixed-variant": "#46464e",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#c6c6c9",
+                      "secondary": "#5d5e66",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-secondary-container": "#63646c",
+                      "on-tertiary-fixed-variant": "#454749",
+                      "surface-variant": "#e2e2e3",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f9f9fa",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#e4e1e6",
+                      "surface-container": "#eeeeef",
+                      "on-background": "#1a1c1d",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#000000",
+                      "primary": "#000000",
+                      "inverse-primary": "#c8c5ca",
+                      "primary-fixed-dim": "#c8c5ca",
+                      "tertiary-container": "#1a1c1e",
+                      "surface-container-high": "#e8e8e9",
+                      "on-primary": "#ffffff",
+                      "on-primary-container": "#858387",
+                      "surface-container-low": "#f3f3f4",
+                      "on-primary-fixed-variant": "#47464a",
+                      "secondary-container": "#e3e1ec",
+                      "outline": "#77767b",
+                      "surface": "#f9f9fa",
+                      "tertiary-fixed": "#e2e2e5",
+                      "surface-tint": "#5f5e61",
+                      "on-tertiary-fixed": "#1a1c1e",
+                      "surface-container-highest": "#e2e2e3",
+                      "outline-variant": "#c8c5cb",
+                      "on-primary-fixed": "#1b1b1e",
+                      "primary-container": "#1b1b1e",
+                      "error": "#ba1a1a",
+                      "on-surface": "#1a1c1d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "gutter": "24px",
+                      "margin-desktop": "40px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "mono-label": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "mono-label": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface flex min-h-screen overflow-x-hidden selection:bg-surface-variant selection:text-primary">
+<!-- SideNavBar Component -->
+<nav class="h-screen w-64 fixed left-0 top-0 flex flex-col border-r border-outline-variant bg-surface-container-low dark:bg-surface-container py-stack-lg z-40">
+<!-- Header -->
+<div class="px-gutter mb-stack-lg flex items-center gap-stack-sm">
+<div class="w-8 h-8 bg-surface-variant rounded flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-black text-primary dark:text-inverse-on-surface">SafeNet</h1>
+<p class="font-mono-label text-mono-label text-secondary">Cyber Ops</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col flex-1 px-stack-sm gap-unit">
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:text-primary transition-colors" data-icon="home">home</span>
+<span>Home</span>
+</a>
+</li>
+<li>
+<!-- ACTIVE STATE: Active mapping for "Report Scam Form" closely aligns with "Checker" in this context -->
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm font-label-md text-label-md text-primary dark:text-inverse-primary font-bold bg-surface-container-highest dark:bg-surface-container-high transition-all duration-150 ease-in-out border-l-2 border-primary" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span>Checker</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span>Alerts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:text-primary transition-colors" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</li>
+</ul>
+<!-- CTA -->
+<div class="px-gutter mt-auto mb-stack-lg">
+<button class="w-full bg-primary text-on-primary border border-primary hover:bg-surface-container-lowest hover:text-primary font-label-md text-label-md py-stack-sm flex justify-center items-center gap-unit transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+                New Scan
+            </button>
+</div>
+<!-- Footer Links -->
+<div class="px-stack-sm border-t border-outline-variant pt-stack-md flex flex-col gap-unit">
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:text-primary transition-colors" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:text-primary transition-colors" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 p-margin-desktop bg-surface-container-lowest">
+<!-- Header Section -->
+<header class="mb-stack-lg border-b border-outline-variant pb-stack-md flex justify-between items-end">
+<div>
+<p class="font-mono-label text-mono-label text-secondary uppercase tracking-widest mb-unit">Incident Response</p>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Report Scam Incident</h2>
+</div>
+<div class="font-body-sm text-body-sm text-secondary text-right">
+                Draft auto-saved 2m ago
+            </div>
+</header>
+<!-- 12-Column Fluid Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Form Column (Spans 8 cols) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Multi-step Indicator -->
+<div class="flex items-center w-full px-stack-sm relative before:absolute before:top-1/2 before:-translate-y-1/2 before:left-0 before:w-full before:h-[1px] before:bg-outline-variant before:-z-10">
+<!-- Step 1: Active -->
+<div class="flex flex-col items-center gap-stack-sm relative z-10 bg-surface-container-lowest px-stack-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md outline outline-4 outline-surface-container-lowest">
+                            1
+                        </div>
+<span class="font-label-md text-label-md text-primary font-bold">Classification</span>
+</div>
+<div class="flex-1"></div>
+<!-- Step 2: Inactive -->
+<div class="flex flex-col items-center gap-stack-sm relative z-10 bg-surface-container-lowest px-stack-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center font-label-md text-label-md outline outline-4 outline-surface-container-lowest">
+                            2
+                        </div>
+<span class="font-label-md text-label-md text-secondary">Artifacts</span>
+</div>
+<div class="flex-1"></div>
+<!-- Step 3: Inactive -->
+<div class="flex flex-col items-center gap-stack-sm relative z-10 bg-surface-container-lowest px-stack-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center font-label-md text-label-md outline outline-4 outline-surface-container-lowest">
+                            3
+                        </div>
+<span class="font-label-md text-label-md text-secondary">Review</span>
+</div>
+</div>
+<!-- Step 1 Form Canvas (Level 2: Pure White fill with 1px border) -->
+<div class="bg-surface-container-lowest border border-outline-variant p-margin-desktop">
+<div class="mb-stack-lg">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-unit">Initial Details</h3>
+<p class="font-body-md text-body-md text-secondary">Provide structural classification and a detailed narrative of the suspected scam vector.</p>
+</div>
+<form class="flex flex-col gap-stack-lg">
+<!-- Dropdowns Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Category Dropdown -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-primary" for="category">Category</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant text-primary font-body-md text-body-md px-stack-md py-stack-sm h-12 focus:border-primary focus:ring-0 focus:outline-primary focus:outline-2 rounded-none cursor-pointer" id="category">
+<option disabled="" hidden="" selected="" value="">Select primary vector...</option>
+<option value="phishing">Phishing Email</option>
+<option value="smishing">SMS Smishing</option>
+<option value="vishing">Voice Vishing</option>
+<option value="web_spoof">Website Spoofing</option>
+<option value="other">Other / Unknown</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-stack-sm text-secondary">
+<span class="material-symbols-outlined" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<!-- Source Dropdown -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-primary" for="source">Source Origin</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant text-primary font-body-md text-body-md px-stack-md py-stack-sm h-12 focus:border-primary focus:ring-0 focus:outline-primary focus:outline-2 rounded-none cursor-pointer" id="source">
+<option disabled="" hidden="" selected="" value="">Select origin point...</option>
+<option value="internal">Internal Employee</option>
+<option value="customer">Customer Report</option>
+<option value="automated">Automated Sensor</option>
+<option value="external_partner">External Partner</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-stack-sm text-secondary">
+<span class="material-symbols-outlined" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Text Area -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-primary flex justify-between" for="description">
+                                Incident Description
+                                <span class="text-secondary font-mono-label text-mono-label font-normal">Min 50 chars</span>
+</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant text-primary font-body-md text-body-md p-stack-md resize-y focus:border-primary focus:ring-0 focus:outline-primary focus:outline-2 rounded-none placeholder:text-secondary-fixed-dim" id="description" placeholder="Detail the chronological events, specific claims made by the threat actor, and any immediate actions taken. Do not paste raw malicious URLs here; use the Artifacts step." rows="8"></textarea>
+</div>
+<!-- Divider -->
+<div class="h-px bg-outline-variant w-full mt-stack-md"></div>
+<!-- Action Buttons -->
+<div class="flex justify-end gap-stack-md items-center">
+<button class="font-label-md text-label-md text-secondary hover:text-primary transition-colors px-stack-md py-stack-sm" type="button">
+                                Cancel
+                            </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-stack-lg py-stack-sm hover:opacity-90 transition-opacity flex items-center gap-unit border border-primary" type="button">
+                                Next Step
+                                <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Context/Guidance Sidebar (Spans 4 cols) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-stack-md">
+<!-- Information Card Level 1 Fill -->
+<div class="bg-surface-container-low p-stack-lg border-l-4 border-outline-variant">
+<div class="flex items-center gap-stack-sm mb-stack-md">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<h4 class="font-headline-sm text-headline-sm text-primary">Submission Guidelines</h4>
+</div>
+<ul class="flex flex-col gap-stack-sm font-body-md text-body-md text-on-surface-variant">
+<li class="flex gap-unit items-start">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]" data-icon="check_small">check_small</span>
+<span>Ensure categorization matches the primary vector, not secondary payloads.</span>
+</li>
+<li class="flex gap-unit items-start">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]" data-icon="check_small">check_small</span>
+<span>Keep descriptions factual and objective. Avoid assumptions about attribution.</span>
+</li>
+<li class="flex gap-unit items-start">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]" data-icon="check_small">check_small</span>
+<span>Reserve technical IOCs (Indicators of Compromise) for Step 2: Artifacts.</span>
+</li>
+</ul>
+</div>
+<!-- Reference Table Level 1 -->
+<div class="bg-surface-container-low p-stack-lg mt-stack-md">
+<h4 class="font-label-md text-label-md text-primary mb-stack-md uppercase tracking-wider">Severity Matrix</h4>
+<div class="flex flex-col gap-0 border border-outline-variant bg-surface-container-lowest">
+<div class="flex border-b border-outline-variant bg-surface-container p-stack-sm">
+<div class="flex-1 font-label-md text-label-md text-primary">Level</div>
+<div class="flex-[2] font-label-md text-label-md text-primary">SLA</div>
+</div>
+<div class="flex border-b border-outline-variant p-stack-sm hover:bg-surface-variant transition-colors">
+<div class="flex-1 font-mono-label text-mono-label text-secondary flex items-center gap-unit">
+<div class="w-2 h-2 bg-primary rounded-full"></div> P1
+                            </div>
+<div class="flex-[2] font-body-md text-body-md text-primary">&lt; 15 mins</div>
+</div>
+<div class="flex border-b border-outline-variant p-stack-sm hover:bg-surface-variant transition-colors">
+<div class="flex-1 font-mono-label text-mono-label text-secondary flex items-center gap-unit">
+<div class="w-2 h-2 bg-outline-variant rounded-full"></div> P2
+                            </div>
+<div class="flex-[2] font-body-md text-body-md text-primary">&lt; 1 hour</div>
+</div>
+<div class="flex p-stack-sm hover:bg-surface-variant transition-colors">
+<div class="flex-1 font-mono-label text-mono-label text-secondary flex items-center gap-unit">
+<div class="w-2 h-2 bg-surface-dim rounded-full outline outline-1 outline-outline-variant"></div> P3
+                            </div>
+<div class="flex-[2] font-body-md text-body-md text-primary">Next business day</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

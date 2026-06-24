@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeNet - Profile &amp; Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c6c5cf",
+                    "inverse-surface": "#2f3132",
+                    "on-secondary-fixed": "#1a1b22",
+                    "background": "#f9f9fa",
+                    "on-surface-variant": "#47464b",
+                    "secondary-fixed": "#e3e1ec",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#838487",
+                    "surface-dim": "#dadadb",
+                    "on-secondary-fixed-variant": "#46464e",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#c6c6c9",
+                    "secondary": "#5d5e66",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-container": "#63646c",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "surface-variant": "#e2e2e3",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f9f9fa",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#e4e1e6",
+                    "surface-container": "#eeeeef",
+                    "on-background": "#1a1c1d",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#000000",
+                    "primary": "#000000",
+                    "inverse-primary": "#c8c5ca",
+                    "primary-fixed-dim": "#c8c5ca",
+                    "tertiary-container": "#1a1c1e",
+                    "surface-container-high": "#e8e8e9",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#858387",
+                    "surface-container-low": "#f3f3f4",
+                    "on-primary-fixed-variant": "#47464a",
+                    "secondary-container": "#e3e1ec",
+                    "outline": "#77767b",
+                    "surface": "#f9f9fa",
+                    "tertiary-fixed": "#e2e2e5",
+                    "surface-tint": "#5f5e61",
+                    "on-tertiary-fixed": "#1a1c1e",
+                    "surface-container-highest": "#e2e2e3",
+                    "outline-variant": "#c8c5cb",
+                    "on-primary-fixed": "#1b1b1e",
+                    "primary-container": "#1b1b1e",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1a1c1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "mono-label": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "mono-label": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-sm": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md h-screen w-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low flex flex-col border-r border-outline-variant py-stack-lg z-50">
+<!-- Header -->
+<div class="px-margin-desktop mb-stack-lg flex flex-col gap-stack-sm">
+<h1 class="font-headline-sm text-headline-sm font-black text-primary">SafeNet</h1>
+<span class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-widest">Cyber Ops</span>
+</div>
+<!-- CTA -->
+<div class="px-margin-desktop mb-stack-lg">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-stack-sm px-stack-md flex items-center justify-center gap-2 hover:bg-on-surface transition-colors duration-150 ease-in-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+                New Scan
+            </button>
+</div>
+<!-- Main Nav Tabs -->
+<ul class="flex flex-col flex-1 px-stack-sm gap-unit">
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-variant transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+                    Home
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-variant transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">security</span>
+                    Checker
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-variant transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+                    Alerts
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-primary font-bold bg-surface-container-highest transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+                    Profile
+                </a>
+</li>
+</ul>
+<!-- Footer Nav Tabs -->
+<ul class="flex flex-col mt-auto px-stack-sm gap-unit pt-stack-md border-t border-outline-variant">
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-variant transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">contact_support</span>
+                    Support
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-stack-md py-stack-sm text-on-surface-variant hover:bg-surface-variant transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+                    Sign Out
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col h-full bg-background overflow-y-auto">
+<!-- TopNavBar (for context, even though side nav is main) -->
+<header class="bg-surface-container-lowest w-full h-16 border-b border-outline-variant flex justify-between items-center px-margin-desktop sticky top-0 z-40">
+<div class="flex items-center gap-stack-md">
+<!-- Search could go here if needed per JSON, but leaving minimal per prompt -->
+<span class="font-headline-md text-headline-md font-bold text-primary hidden md:block">Profile &amp; Tracking</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="flex gap-stack-sm">
+<button class="text-primary hover:bg-surface-container transition-colors p-unit rounded-full flex items-center justify-center w-10 h-10 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-primary hover:bg-surface-container transition-colors p-unit rounded-full flex items-center justify-center w-10 h-10 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+</button>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<button class="flex items-center gap-stack-sm text-secondary hover:bg-surface-container transition-colors py-unit px-stack-sm rounded cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-label-md text-label-md hidden md:inline">Settings</span>
+</button>
+<!-- Avatar Placeholder -->
+<div class="w-10 h-10 bg-surface-variant border border-outline-variant rounded-full flex items-center justify-center overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover grayscale opacity-80" data-alt="A stark, high-contrast black and white portrait of a cybersecurity professional. The lighting is harsh and dramatic, casting deep shadows across the face, emphasizing focus and determination. The background is a flat, dark gray. The overall mood is serious and technical, fitting a low-fidelity wireframe aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnIcYXndszajY6PsoP3wLn3bJDYaxEAsIb2IQcDQzifPS6tq8o6D-63M3_p-el46f7GyQxQwKt8O09kja8JK1mjXQ9SVWfWaMkVJj8caKyL0w6ymqcuDzRsO208eD32GAjQSELU2PHiR2p_f0xJWcSbexsyH8JkdZWyTdE5etvYzrpEfMZ_XMHDk5S_68q_tmuqUDjuPM-98MKtHES-rE0UR6W0BLXJQpfq6xpEV7_teIZEKxsMSbKd1GqlZiIlMxecrG33uwbhN0"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-desktop flex flex-col gap-stack-lg max-w-7xl mx-auto w-full">
+<!-- Top Section: User Profile Card -->
+<section class="bg-surface-container-lowest border border-tertiary-fixed p-gutter flex flex-col md:flex-row gap-gutter items-start md:items-center">
+<!-- Avatar Placeholder -->
+<div class="w-32 h-32 bg-surface-variant border-2 border-primary flex-shrink-0 flex items-center justify-center relative overflow-hidden">
+<img alt="Profile avatar large" class="w-full h-full object-cover grayscale opacity-90" data-alt="A tight, black and white close-up portrait of a male analyst. He wears a plain dark t-shirt. The lighting is clinical and flat, casting minimal shadows to maintain a clean, wireframe-compatible look. The mood is professional and austere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD50uEJcvj-JIonH2xJrFgTj_qtvGxTFL_Ysk1iIibu5EfbqzwtT3PzPbilHRInvxg0JqadOwkdIUhRHO7hUujI-SBYYI8aoUvGsHiUU8n2tTT11tkH1M_0hiOV07puIPQMYN4TxDraWui_5VNiQYDStrCfsvBBCqDqhSxPmiceAGftbismQTtBrgDtgE9jmuKmLtRXhpeWTal95VFiWP0dCj_dfTKXbzvmfirvS534YnlZ-yINnkSx45Gzde4nf8pBN5aX09SbD7g"/>
+<!-- Placeholder X if image fails -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"></path></svg>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-stack-sm">
+<div class="flex flex-col">
+<h2 class="font-headline-lg text-headline-lg text-primary">Alex Mercer</h2>
+<span class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Senior Security Analyst - L3</span>
+</div>
+<div class="flex gap-stack-md mt-stack-sm">
+<div class="flex items-center gap-unit text-secondary">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="font-body-md text-body-md">Node Alpha, Sector 4</span>
+</div>
+<div class="flex items-center gap-unit text-secondary">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+<span class="font-body-md text-body-md">ID: OP-8834</span>
+</div>
+</div>
+<div class="mt-stack-md flex gap-stack-md">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-stack-sm px-gutter hover:bg-on-surface transition-colors">
+                            Edit Profile
+                        </button>
+<button class="bg-transparent border border-outline text-primary font-label-md text-label-md py-stack-sm px-gutter hover:bg-surface-variant transition-colors">
+                            View Access Logs
+                        </button>
+</div>
+</div>
+<!-- Stats Summary -->
+<div class="flex flex-col gap-stack-md border-l border-outline-variant pl-gutter hidden lg:flex">
+<div class="flex flex-col">
+<span class="font-mono-label text-mono-label text-on-surface-variant">Active Incidents</span>
+<span class="font-headline-md text-headline-md text-primary">03</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-label text-mono-label text-on-surface-variant">Reports Resolved (MTD)</span>
+<span class="font-headline-md text-headline-md text-primary">47</span>
+</div>
+</div>
+</section>
+<!-- Bottom Section: My Reports Table -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex justify-between items-end border-b border-outline-variant pb-stack-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary">My Reports</h3>
+<div class="flex gap-stack-sm">
+<button class="text-secondary hover:text-primary transition-colors flex items-center gap-unit">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span class="font-label-md text-label-md">Filter</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors flex items-center gap-unit">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="font-label-md text-label-md">Export</span>
+</button>
+</div>
+</div>
+<!-- High Density Data Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="py-stack-sm pr-stack-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap w-24">Report ID</th>
+<th class="py-stack-sm px-stack-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Title / Description</th>
+<th class="py-stack-sm px-stack-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap w-32">Date</th>
+<th class="py-stack-sm px-stack-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider whitespace-nowrap w-40">Status</th>
+<th class="py-stack-sm pl-stack-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right w-24">Actions</th>
+</tr>
+</thead>
+<tbody class="font-mono-label text-mono-label text-primary">
+<tr class="border-b border-outline-variant hover:bg-surface-variant transition-colors">
+<td class="py-stack-md pr-stack-md align-top">REP-2049</td>
+<td class="py-stack-md px-stack-md align-top">
+<div class="flex flex-col gap-unit">
+<span class="font-bold">Unauthorized Access Attempt - Node C</span>
+<span class="text-secondary truncate max-w-md">Multiple failed SSH logins detected from external IP range. Origin analysis pending.</span>
+</div>
+</td>
+<td class="py-stack-md px-stack-md align-top text-secondary">Oct 24, 08:15z</td>
+<td class="py-stack-md px-stack-md align-top">
+<span class="inline-flex items-center px-2 py-1 bg-surface-variant text-on-surface-variant font-label-md text-label-md">
+                                        In Review
+                                    </span>
+</td>
+<td class="py-stack-md pl-stack-md align-top text-right">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-variant transition-colors">
+<td class="py-stack-md pr-stack-md align-top">REP-2048</td>
+<td class="py-stack-md px-stack-md align-top">
+<div class="flex flex-col gap-unit">
+<span class="font-bold">Malware Signature Match - DB Server</span>
+<span class="text-secondary truncate max-w-md">Routine scan identified suspicious payload in temp directory. Isolated and purged.</span>
+</div>
+</td>
+<td class="py-stack-md px-stack-md align-top text-secondary">Oct 23, 14:30z</td>
+<td class="py-stack-md px-stack-md align-top">
+<span class="inline-flex items-center px-2 py-1 bg-surface-variant text-on-surface-variant font-label-md text-label-md opacity-60">
+                                        Resolved
+                                    </span>
+</td>
+<td class="py-stack-md pl-stack-md align-top text-right">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-variant transition-colors">
+<td class="py-stack-md pr-stack-md align-top">REP-2045</td>
+<td class="py-stack-md px-stack-md align-top">
+<div class="flex flex-col gap-unit">
+<span class="font-bold">Phishing Campaign Analysis</span>
+<span class="text-secondary truncate max-w-md">Aggregated data on recent targeted email campaign against finance department.</span>
+</div>
+</td>
+<td class="py-stack-md px-stack-md align-top text-secondary">Oct 21, 09:00z</td>
+<td class="py-stack-md px-stack-md align-top">
+<span class="inline-flex items-center px-2 py-1 bg-surface-variant text-on-surface-variant font-label-md text-label-md opacity-60">
+                                        Resolved
+                                    </span>
+</td>
+<td class="py-stack-md pl-stack-md align-top text-right">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</body></html>
